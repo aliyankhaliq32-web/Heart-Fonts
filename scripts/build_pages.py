@@ -343,7 +343,7 @@ PAGES["404.html"] = ("Page Not Found", "The page you were looking for could not 
 
 import html as _html, json
 
-def render(slug, title, desc, body, h, b, logo, extra_head="", noindex=False, canonical=True, css_base=""):
+def render(slug, title, desc, body, h, b, logo, extra_head="", noindex=False, canonical=True, css_base="", wrap="wrap narrow"):
     head = HEAD.format(title=title, desc=desc, slug=slug, base=css_base,
                        robots='<meta name="robots" content="noindex">\n  ' if noindex else "")
     if not canonical:
@@ -355,7 +355,7 @@ def render(slug, title, desc, body, h, b, logo, extra_head="", noindex=False, ca
     else:
         active = {"about.html": "about", "contact.html": "contact"}.get(slug, "")
     return (head + header_html(h, b, logo, active)
-            + '\n\n  <main class="page">\n    <div class="wrap narrow">' + body.rstrip()
+            + '\n\n  <main class="page">\n    <div class="' + wrap + '">' + body.rstrip()
             + "\n    </div>\n  </main>\n\n" + FOOTER.format(h=h, b=b, logo=logo) + "\n</body>\n</html>\n")
 
 for slug, (title, desc, body) in PAGES.items():
@@ -380,43 +380,119 @@ def inline(t):
         return f'<a href="{url}">{m.group(1)}</a>'
     return re.sub(r"\[(.+?)\]\((.+?)\)", link, t)
 
+def _slug(t):
+    t = re.sub(r"<[^>]+>", "", t).lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+def _svg_size(src):
+    try:
+        vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', (ROOT / src).read_text(encoding="utf-8"))
+        return int(float(vb.group(1))), int(float(vb.group(2)))
+    except Exception:
+        return None
+
+SYMBOL_ITEM = re.compile(r"^([^\w\s*\[`]{1,3})\s+(.+)$")
+
 def md_to_html(md):
+    """Convert the article Markdown into the blog post layout.
+
+    Returns (title, html, toc) where toc is a list of (id, heading) for each h2.
+    h3 sub-sections become cards in a grid, except under the FAQ heading,
+    where each question becomes a collapsible item.
+    """
     lines = md.splitlines()
     out, para, lst = [], [], None
+    toc = []
+    state = {"faq": False, "grid": False, "card": False, "details": False}
+    title = None
+
+    def close_sub():
+        if state["card"]:
+            out.append("</section>"); state["card"] = False
+        if state["grid"]:
+            out.append("</div>"); state["grid"] = False
+        if state["details"]:
+            out.append("</div></details>"); state["details"] = False
+
     def flush():
         nonlocal para, lst
         if para:
-            out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
+            text = " ".join(para)
+            cls = ' class="label-para"' if re.match(r"\*\*[^*]+:\*\*", text) else ""
+            out.append(f"<p{cls}>" + inline(text) + "</p>"); para = []
         if lst:
-            out.append(f"<{lst[0]}>" + "".join(f"<li>{inline(i)}</li>" for i in lst[1]) + f"</{lst[0]}>"); lst = None
-    title = None
+            kind, items = lst
+            if kind == "ul" and all(SYMBOL_ITEM.match(i) for i in items):
+                lis = "".join(
+                    f'<li><button type="button" class="sl-item" data-copy="{_html.escape(m.group(1), quote=True)}">'
+                    f'<span class="sl-sym">{_html.escape(m.group(1))}</span><span class="sl-name">{inline(m.group(2))}</span></button></li>'
+                    for m in (SYMBOL_ITEM.match(i) for i in items))
+                out.append(f'<ul class="symbol-list">{lis}</ul>')
+            elif kind == "ol":
+                out.append('<ol class="step-list">' + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ol>")
+            else:
+                out.append('<ul class="heart-list">' + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            lst = None
+
     for ln in lines:
-        s = ln.strip()
-        if not s:
+        st = ln.strip()
+        if not st:
             flush(); continue
-        m = re.match(r"(#{1,3}) (.*)", s)
+        m = re.match(r'!\[(.+?)\]\((\S+?)(?:\s+"(.*?)")?\)$', st)
         if m:
             flush()
-            lvl = len(m.group(1))
-            if lvl == 1:
-                title = m.group(2)
-            else:
-                out.append(f"<h{lvl}>{inline(m.group(2))}</h{lvl}>")
+            alt, src, cap = m.group(1), m.group(2), m.group(3)
+            size = _svg_size(src)
+            dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+            fig = f'<figure class="post-figure"><img src="../{src}" alt="{_html.escape(alt, quote=True)}"{dims} loading="lazy">'
+            if cap:
+                fig += f"<figcaption>{inline(cap)}</figcaption>"
+            out.append(fig + "</figure>")
             continue
-        m = re.match(r"- (.*)", s)
+        m = re.match(r"(#{1,3}) (.*)", st)
+        if m:
+            flush()
+            lvl, text = len(m.group(1)), m.group(2)
+            if lvl == 1:
+                title = text
+            elif lvl == 2:
+                close_sub()
+                hid = _slug(text)
+                toc.append((hid, text))
+                state["faq"] = "frequently asked" in text.lower()
+                out.append(f'<h2 id="{hid}">{inline(text)}</h2>')
+            else:
+                if state["faq"]:
+                    if state["details"]:
+                        out.append("</div></details>")
+                    out.append(f'<details class="post-faq"><summary>{inline(text)}</summary><div class="post-faq-body">')
+                    state["details"] = True
+                else:
+                    if state["card"]:
+                        out.append("</section>")
+                    if not state["grid"]:
+                        out.append('<div class="sub-grid">'); state["grid"] = True
+                    out.append(f'<section class="sub-card"><h3>{inline(text)}</h3>')
+                    state["card"] = True
+            continue
+        m = re.match(r"- (.*)", st)
         if m:
             if para: flush()
             if not lst or lst[0] != "ul": flush(); lst = ("ul", [])
             lst[1].append(m.group(1)); continue
-        m = re.match(r"\d+\. (.*)", s)
+        m = re.match(r"\d+\. (.*)", st)
         if m:
             if para: flush()
             if not lst or lst[0] != "ol": flush(); lst = ("ol", [])
             lst[1].append(m.group(1)); continue
         if lst: flush()
-        para.append(s)
+        # A paragraph that starts with **Label:** stands alone (e.g. tips).
+        if para and re.match(r"\*\*[^*]+:\*\*", st):
+            flush()
+        para.append(st)
     flush()
-    return title, "\n".join(out)
+    close_sub()
+    return title, "\n".join(out), toc
 
 POSTS = [
     {
@@ -425,6 +501,15 @@ POSTS = [
         "date": "2026-12-15",
         "date_text": "December 15, 2026",
         "excerpt": "What heart fonts are, how they work, the most popular styles, and where to use them, plus common mistakes to avoid.",
+        "category": "Guide",
+        "cover": "images/blog/heart-fonts-cover.svg",
+        "cover_alt": "Heart fonts: examples of decorated text with hearts floating around the words Heart Fonts",
+        "summary": [
+            "Heart fonts are copy-and-paste text made from Unicode characters, not real fonts.",
+            "Popular styles include cute, aesthetic, romantic, fancy, and minimal.",
+            "They work on Instagram, TikTok, WhatsApp, Pinterest, and most other apps.",
+            "Use them as an accent: keep names and important details readable.",
+        ],
     },
 ]
 
@@ -432,43 +517,80 @@ POSTS = [
 cards = []
 for post in POSTS:
     md = (ROOT / post["src"]).read_text(encoding="utf-8")
-    title, body_html = md_to_html(md)
+    title, body_html, toc = md_to_html(md)
     words = len(re.findall(r"\w+", md))
     mins = max(1, round(words / 220))
     post["title"], post["mins"] = title, mins
     ld = {
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": title, "description": post["excerpt"],
+        "image": f"https://www.heartfonts.app/{post['cover']}",
         "datePublished": post["date"], "dateModified": post["date"],
         "author": {"@type": "Organization", "name": "Heart Fonts"},
         "publisher": {"@type": "Organization", "name": "Heart Fonts"},
         "mainEntityOfPage": f"https://www.heartfonts.app/blog/{post['slug']}",
     }
     extra = '  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    cw, ch = _svg_size(post["cover"]) or (1200, 560)
+    toc_items = "\n".join(f'        <li><a href="#{i}">{_html.escape(t)}</a></li>' for i, t in toc)
+    summary = "\n".join(f"      <li>{_html.escape(x)}</li>" for x in post["summary"])
     body = f"""
-<p class="breadcrumb"><a href="./">← All posts</a></p>
-<article class="post">
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="post-hero">
+  <p class="breadcrumb"><a href="./">← All posts</a></p>
+  <span class="post-chip">{post['category']}</span>
   <h1>{_html.escape(title)}</h1>
-  <p class="page-meta"><time datetime="{post['date']}">{post['date_text']}</time> · {mins} min read · By Heart Fonts</p>
-  <div class="post-body">
-{body_html}
+  <p class="post-lead">{_html.escape(post['excerpt'])}</p>
+  <div class="post-byline">
+    <span class="post-avatar" aria-hidden="true">♥</span>
+    <span><strong>Heart Fonts</strong><br><time datetime="{post['date']}">{post['date_text']}</time> · {mins} min read</span>
   </div>
-</article>
-<aside class="post-cta">
-  <p class="post-cta-title">Try it yourself ♡</p>
-  <p>Type your name or a word and copy it in dozens of heart styles.</p>
-  <p><a class="btn" href="../#generator">Open the heart font generator</a></p>
-</aside>
+  <figure class="post-cover"><img src="../{post['cover']}" alt="{_html.escape(post['cover_alt'], quote=True)}" width="{cw}" height="{ch}"></figure>
+</header>
+<div class="post-layout">
+  <aside class="post-aside">
+    <details class="toc" open>
+      <summary>In this article</summary>
+      <ol>
+{toc_items}
+      </ol>
+    </details>
+    <div class="aside-cta">
+      <p><strong>Try it now ♡</strong></p>
+      <p>Turn your name into heart fonts in seconds.</p>
+      <a class="btn-primary" href="../#generator">Open generator</a>
+    </div>
+  </aside>
+  <article class="post">
+    <div class="post-summary">
+      <p class="post-summary-title">Quick summary</p>
+      <ul>
+{summary}
+      </ul>
+    </div>
+    <div class="post-body">
+{body_html}
+    </div>
+    <aside class="post-cta">
+      <p class="post-cta-title">Try it yourself ♡</p>
+      <p>Type your name or a word and copy it in dozens of heart styles.</p>
+      <p><a class="btn-primary" href="../#generator">Open the heart font generator</a></p>
+    </aside>
+  </article>
+</div>
 """
     out = render("blog/" + post["slug"], title, post["excerpt"], body,
-                 h="../", b="../", logo="../", extra_head=extra, css_base="../")
+                 h="../", b="../", logo="../", extra_head=extra, css_base="../", wrap="wrap post-wrap")
     (ROOT / "blog" / post["slug"]).write_text(out, encoding="utf-8")
     print("wrote blog/" + post["slug"])
     cards.append(f"""  <li class="post-card">
-    <p class="page-meta"><time datetime="{post['date']}">{post['date_text']}</time> · {mins} min read</p>
-    <h2><a href="{post['slug']}">{_html.escape(title)}</a></h2>
-    <p>{_html.escape(post['excerpt'])}</p>
-    <a class="read-more" href="{post['slug']}" aria-label="Read {_html.escape(title)}">Read more →</a>
+    <a class="post-card-cover" href="{post['slug']}" tabindex="-1" aria-hidden="true"><img src="../{post['cover']}" alt="" width="{cw}" height="{ch}" loading="lazy"></a>
+    <div class="post-card-body">
+      <p class="page-meta"><span class="post-chip">{post['category']}</span> <time datetime="{post['date']}">{post['date_text']}</time> · {mins} min read</p>
+      <h2><a href="{post['slug']}">{_html.escape(title)}</a></h2>
+      <p>{_html.escape(post['excerpt'])}</p>
+      <a class="read-more" href="{post['slug']}" aria-label="Read {_html.escape(title)}">Read more →</a>
+    </div>
   </li>""")
 
 blog_body = f"""

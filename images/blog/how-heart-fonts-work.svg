@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="t">
+  <title id="t">How heart fonts work: plain letters are swapped for styled Unicode letters, then hearts are added</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8a3f5f"/></marker>
+  </defs>
+  <rect width="1000" height="360" rx="24" fill="#f7f1ef"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <g font-size="15" font-weight="700" fill="#8a3f5f" letter-spacing="1.5">
+      <text x="70" y="92">STEP 1 · YOUR TEXT</text>
+      <text x="390" y="92">STEP 2 · STYLED LETTERS</text>
+      <text x="710" y="92">STEP 3 · HEARTS ADDED</text>
+    </g>
+    <rect x="60" y="108" width="230" height="150" rx="18" fill="#fff" stroke="#e8dde1" stroke-width="2"/>
+    <rect x="380" y="108" width="230" height="150" rx="18" fill="#fff" stroke="#e8dde1" stroke-width="2"/>
+    <rect x="700" y="108" width="240" height="150" rx="18" fill="#f3e8ec" stroke="#8a3f5f" stroke-width="2"/>
+    <text x="175" y="196" text-anchor="middle" font-size="50" font-weight="600" fill="#2b2229">Love</text>
+    <text x="495" y="198" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="56" fill="#5e3354">Love</text>
+    <text x="820" y="196" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="36" fill="#2b2229"><tspan fill="#8a3f5f">♡</tspan> Love <tspan fill="#8a3f5f">♡</tspan></text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#8d8087" text-anchor="middle">
+      <text x="175" y="232">L o v e</text>
+      <text x="495" y="232">Unicode letters</text>
+      <text x="820" y="232">ready to copy</text>
+    </g>
+    <path d="M298 183 H 370" stroke="#8a3f5f" stroke-width="3" marker-end="url(#a)"/>
+    <path d="M618 183 H 690" stroke="#8a3f5f" stroke-width="3" marker-end="url(#a)"/>
+    <text x="654" y="170" text-anchor="middle" font-size="18" font-weight="800" fill="#8a3f5f">+ ♡</text>
+    <text x="500" y="312" text-anchor="middle" font-size="17" fill="#6e6168">Everything happens in your browser, so you can paste the result almost anywhere.</text>
+  </g>
+</svg>

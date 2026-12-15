@@ -38,6 +38,8 @@ Heart fonts generally use Unicode characters, decorative symbols, and special te
 
 Unicode is a universal character encoding standard that allows computers and digital devices to display thousands of different characters and symbols.
 
+![How heart fonts work: plain letters are swapped for styled Unicode letters, then hearts are added](images/blog/how-heart-fonts-work.svg "Plain letters become styled Unicode letters, then hearts are added around them.")
+
 Many familiar heart symbols are part of this system. For example:
 
 - ♥ Classic heart
@@ -67,6 +69,8 @@ Some characters may appear differently depending on the device, operating system
 ## Popular Types of Heart Fonts
 
 There are several ways to use heart-themed typography. Each style creates a different visual impression and works well for different types of content.
+
+![Five popular heart font styles: cute, aesthetic, romantic, fancy, and minimal](images/blog/heart-font-styles.svg "Five popular heart font styles, from cute to minimal.")
 
 ### Cute Heart Fonts
 

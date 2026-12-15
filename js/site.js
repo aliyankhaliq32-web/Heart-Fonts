@@ -77,4 +77,62 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeDropdown(); setMenu(false); }
   });
+
+  // ----- Blog post: reading progress, contents highlight, copy buttons -----
+  var post = document.querySelector('.post-body');
+  if (post) {
+    var bar = document.querySelector('.reading-progress span');
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var heads = tocLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var toc = document.querySelector('.toc');
+    if (toc && window.matchMedia && window.matchMedia('(max-width: 960px)').matches) toc.removeAttribute('open');
+
+    var onScroll = function () {
+      var r = post.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var pct = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      if (bar) bar.style.width = (pct * 100) + '%';
+      var current = -1;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) current = i; });
+      tocLinks.forEach(function (a, i) { a.classList.toggle('is-current', i === current); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Copy buttons outside the generator page (the generator handles its own).
+  if (!document.getElementById('text-input')) {
+    var toastEl;
+    var toast = function (msg) {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'toast';
+        toastEl.setAttribute('role', 'status');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 1600);
+    };
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (!el) return;
+      var value = el.getAttribute('data-copy');
+      var done = function () {
+        el.classList.add('is-copied');
+        toast('Copied ' + value);
+        setTimeout(function () { el.classList.remove('is-copied'); }, 1400);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(done, function () { toast('Could not copy. Select it and copy instead.'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = value; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) { toast('Could not copy. Select it and copy instead.'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
 })();
