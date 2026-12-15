@@ -944,9 +944,17 @@ details p { margin: 10px 0 0; color: var(--muted); }
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border); margin-top: 64px; padding: 56px 0 28px;
-  background: var(--footer-bg);
+  background: linear-gradient(135deg, #8e4965 0%, #7d415f 60%, #6c3753 100%);
   color: var(--muted); font-size: 1rem;
+  /* light-on-mulberry palette, same in light and dark mode */
+  --text: #ffffff; --muted: rgba(255, 255, 255, 0.78);
+  --border: rgba(255, 255, 255, 0.18); --chip-bg: rgba(255, 255, 255, 0.12);
+  --accent: #ffffff; --on-accent: #7d415f;
+  --text-grad-a: #ffffff; --text-grad-b: #f6dbe5;
+  border-top: 0;
 }
+.site-footer a:hover { color: #ffffff; }
+.site-footer .footer-logo-mark { border-radius: 12px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
 .footer-grid {
   display: grid; gap: 40px 32px;
   grid-template-columns: 1.7fr repeat(4, 1fr);
