@@ -142,48 +142,74 @@
     toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 1600);
   }
 
+  var countEl = document.getElementById('results-count');
+  var COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
   function render() {
     var text = input.value.trim() || 'Love you';
     results.innerHTML = '';
-    styles.forEach(function (st) {
-      if (filter !== 'all' && st.tags.split(' ').indexOf(filter) === -1) return;
+    var shown = 0;
+    styles.forEach(function (st, i) {
+      var tags = st.tags.split(' ');
+      if (filter !== 'all' && tags.indexOf(filter) === -1) return;
+      shown++;
       var out = st.fn(text);
+      var tag = filter !== 'all' ? filter : tags[0];
 
-      var li = document.createElement('li');
-      li.className = 'result';
+      var li = el('li', 'result tint-' + tag);
 
-      var body = document.createElement('div');
-      body.className = 'result-body';
-      var name = document.createElement('div');
-      name.className = 'result-name';
-      name.textContent = st.name;
-      var txt = document.createElement('div');
-      txt.className = 'result-text';
-      txt.textContent = out;
-      body.appendChild(name);
-      body.appendChild(txt);
+      var top = el('div', 'result-top');
+      top.appendChild(el('span', 'result-num', (i + 1 < 10 ? '0' : '') + (i + 1)));
+      top.appendChild(el('span', 'result-name', st.name));
+      top.appendChild(el('span', 'result-tag', tag));
 
-      var btn = document.createElement('button');
+      var txt = el('div', 'result-text', out);
+
+      var btn = el('button', 'copy-btn');
       btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copy';
+      btn.innerHTML = COPY_ICON + '<span>Copy</span>';
       btn.setAttribute('aria-label', 'Copy ' + st.name);
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
         copyText(out).then(function () {
-          btn.textContent = 'Copied ♡';
-          btn.classList.add('is-copied');
+          btn.innerHTML = CHECK_ICON + '<span>Copied ♡</span>';
+          li.classList.add('is-copied');
           showToast('Copied! Paste it anywhere ♡');
           setTimeout(function () {
-            btn.textContent = 'Copy';
-            btn.classList.remove('is-copied');
+            btn.innerHTML = COPY_ICON + '<span>Copy</span>';
+            li.classList.remove('is-copied');
           }, 1500);
         }, function () { showToast('Could not copy. Select the text and copy it instead.'); });
       });
 
-      li.appendChild(body);
-      li.appendChild(btn);
+      // Clicking anywhere on the card copies, unless the visitor is selecting text.
+      li.addEventListener('click', function () {
+        var sel = window.getSelection && window.getSelection();
+        if (sel && String(sel).length) return;
+        btn.click();
+      });
+
+      var bottom = el('div', 'result-bottom');
+      bottom.appendChild(el('span', 'result-hint', 'Tap card to copy'));
+      bottom.appendChild(btn);
+
+      li.appendChild(top);
+      li.appendChild(txt);
+      li.appendChild(bottom);
       results.appendChild(li);
     });
+    if (countEl) {
+      countEl.textContent = 'Showing ' + shown + ' style' + (shown === 1 ? '' : 's') +
+        (filter !== 'all' ? ' in ' + filter.charAt(0).toUpperCase() + filter.slice(1) : '');
+    }
   }
 
   symbols.forEach(function (sym) {
@@ -205,6 +231,29 @@
       filter = chip.getAttribute('data-filter');
       render();
     });
+  });
+
+  var startBtn = document.getElementById('start-typing');
+  if (startBtn) {
+    startBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input.focus({ preventScroll: true });
+    });
+  }
+
+  // Symbol cards in the guide: any element with data-copy copies its value.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!el) return;
+    var value = el.getAttribute('data-copy');
+    copyText(value).then(function () {
+      el.classList.add('is-copied');
+      var label = el.querySelector('.sym-action-label');
+      if (label) label.textContent = 'Copied ♡';
+      showToast('Copied ' + value);
+      setTimeout(function () { el.classList.remove('is-copied'); }, 1400);
+    }, function () { showToast('Could not copy. Select the symbol and copy it instead.'); });
   });
 
   input.addEventListener('input', render);
