@@ -13,7 +13,7 @@ entry for it to POSTS below, then run the script.
 import pathlib, re, sys
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
-EMAIL = "contact@heartfonts.pro"
+EMAIL = "contact@heartfonts.app"
 UPDATED = "December 15, 2026"
 
 def _active(k, active):
@@ -78,7 +78,7 @@ SOCIAL = [
     ("X (Twitter)", "#", "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"),
 ]
 
-SITE_URL = "https://heart-fonts.vercel.app"
+SITE_URL = "https://www.heartfonts.app"
 _AI_PROMPT = "Tell me about Heart Fonts (" + SITE_URL + "), a free heart font generator for copying and pasting heart text."
 from urllib.parse import quote as _q
 ASK_AI = [
@@ -171,7 +171,7 @@ HEAD = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | Heart Fonts</title>
   <meta name="description" content="{desc}">
-  <link rel="canonical" href="https://heartfonts.pro/{slug}">
+  <link rel="canonical" href="https://www.heartfonts.app/{slug}">
   {robots}<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -233,7 +233,7 @@ PAGES["contact.html"] = ("Contact Us", "Contact Heart Fonts with questions, feed
 PAGES["privacy-policy.html"] = ("Privacy Policy", "How Heart Fonts handles your information. The text you type stays in your browser and is never sent to us.", f"""
 <h1>Privacy Policy</h1>
 <p class="page-meta">Last updated: {UPDATED}</p>
-<p class="page-lead">Your privacy matters to us. This policy explains what information is and isn't collected when you use Heart Fonts (heartfonts.pro).</p>
+<p class="page-lead">Your privacy matters to us. This policy explains what information is and isn't collected when you use Heart Fonts (heartfonts.app).</p>
 
 <h2>The short version</h2>
 <ul>
@@ -276,7 +276,7 @@ PAGES["privacy-policy.html"] = ("Privacy Policy", "How Heart Fonts handles your 
 PAGES["terms.html"] = ("Terms of Use", "The terms that apply when you use Heart Fonts and its free heart font generator.", f"""
 <h1>Terms of Use</h1>
 <p class="page-meta">Last updated: {UPDATED}</p>
-<p class="page-lead">By using Heart Fonts (heartfonts.pro), you agree to these terms. If you don't agree, please don't use the site.</p>
+<p class="page-lead">By using Heart Fonts (heartfonts.app), you agree to these terms. If you don't agree, please don't use the site.</p>
 
 <h2>Using the generator</h2>
 <p>Heart Fonts is a free tool for creating decorative text. You may use the text you create for personal or commercial purposes, such as bios, captions, messages, and designs. The styled letters and heart symbols are standard Unicode characters, and nobody owns them.</p>
@@ -311,7 +311,7 @@ PAGES["disclaimer.html"] = ("Disclaimer", "Important information about how heart
 <p class="page-meta">Last updated: {UPDATED}</p>
 
 <h2>General information</h2>
-<p>The content on Heart Fonts (heartfonts.pro) is provided for general information and entertainment. We try to keep it accurate and up to date, but we make no guarantees about its completeness or accuracy.</p>
+<p>The content on Heart Fonts (heartfonts.app) is provided for general information and entertainment. We try to keep it accurate and up to date, but we make no guarantees about its completeness or accuracy.</p>
 
 <h2>Display and compatibility</h2>
 <p>Heart fonts are made from Unicode characters. How they look depends on your device, operating system, browser, and the app you paste them into. Some characters may appear differently, or show up as empty boxes (□), on certain devices or platforms. Always preview your text before posting or saving it.</p>
@@ -375,7 +375,7 @@ def inline(t):
     t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
     def link(m):
         url = m.group(2)
-        if url.rstrip("/") == "https://heartfonts.pro":
+        if url.rstrip("/") == "https://www.heartfonts.app":
             url = "../"
         return f'<a href="{url}">{m.group(1)}</a>'
     return re.sub(r"\[(.+?)\]\((.+?)\)", link, t)
@@ -442,7 +442,7 @@ for post in POSTS:
         "datePublished": post["date"], "dateModified": post["date"],
         "author": {"@type": "Organization", "name": "Heart Fonts"},
         "publisher": {"@type": "Organization", "name": "Heart Fonts"},
-        "mainEntityOfPage": f"https://heartfonts.pro/blog/{post['slug']}",
+        "mainEntityOfPage": f"https://www.heartfonts.app/blog/{post['slug']}",
     }
     extra = '  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
     body = f"""
@@ -501,7 +501,7 @@ print("updated index.html header + footer")
 # ---------- Sitemap ----------
 pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["about.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sm += [f"  <url><loc>https://heartfonts.pro/{p}</loc><lastmod>2026-12-15</lastmod></url>" for p in pages]
+sm += [f"  <url><loc>https://www.heartfonts.app/{p}</loc><lastmod>2026-12-15</lastmod></url>" for p in pages]
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 print("wrote sitemap.xml")

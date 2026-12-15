@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heartfonts.pro/sitemap.xml
+Sitemap: https://www.heartfonts.app/sitemap.xml

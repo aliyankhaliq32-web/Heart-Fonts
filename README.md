@@ -2,8 +2,7 @@
 
 A free heart font generator. Type a name or a word, and the site turns it into dozens of cute, romantic, and aesthetic heart styles that you can copy and paste into Instagram, TikTok, WhatsApp, Discord, and more.
 
-**Live site:** https://heart-fonts.vercel.app
-(A custom domain will be added later.)
+**Live site:** https://www.heartfonts.app
 
 ## Features
 
@@ -60,4 +59,4 @@ The header, footer, info pages, and blog are all built by `scripts/build_pages.p
 
 ## Deployment
 
-The site is hosted on Vercel and updates automatically every time changes are pushed to the `main` branch on GitHub.
+The site is hosted on Vercel at https://www.heartfonts.app (the domain `heartfonts.app` redirects there) and updates automatically every time changes are pushed to the `main` branch on GitHub.

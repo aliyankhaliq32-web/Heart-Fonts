@@ -4,7 +4,7 @@ Most of us have experienced the feeling of wanting to make a simple message look
 
 That's where heart fonts come in. Heart-themed text and decorative symbols offer a simple way to add personality, affection, and creativity to everyday writing. Instead of using ordinary letters and symbols, you can explore different heart styles and decorative text to make your words stand out.
 
-A website like [Heart Fonts](https://heartfonts.pro) makes exploring creative heart-themed typography easier. With stylish heart text and decorative symbols, you can give your messages and digital content a more personal touch.
+A website like [Heart Fonts](https://www.heartfonts.app) makes exploring creative heart-themed typography easier. With stylish heart text and decorative symbols, you can give your messages and digital content a more personal touch.
 
 ## Why Heart Fonts Are So Popular
 
@@ -170,7 +170,7 @@ Using heart fonts doesn't require advanced design knowledge. Most decorative tex
 
 Follow these simple steps:
 
-1. Visit [HeartFonts.pro](https://heartfonts.pro).
+1. Visit [HeartFonts.app](https://www.heartfonts.app).
 2. Explore the available heart-themed text and symbol styles.
 3. Find a design that matches your needs.
 4. Copy your preferred heart text or symbol.
@@ -251,6 +251,6 @@ Heart fonts offer a simple and creative way to make everyday digital communicati
 
 You don't need professional design skills to experiment with decorative typography. A few creative characters and the right text style can make an ordinary message look more interesting.
 
-If you're looking for inspiration and creative heart-themed typography, visit [HeartFonts.pro](https://heartfonts.pro) to explore heart fonts, discover decorative symbols, and give your text a personal touch.
+If you're looking for inspiration and creative heart-themed typography, visit [HeartFonts.app](https://www.heartfonts.app) to explore heart fonts, discover decorative symbols, and give your text a personal touch.
 
 Remember, the best typography is the kind that reflects your personality and makes your message feel uniquely yours.
