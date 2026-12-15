@@ -194,8 +194,49 @@ details p { margin: 10px 0 0; color: var(--muted); }
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--border); margin-top: 32px; padding: 24px 0;
-  color: var(--muted); font-size: 0.9rem; text-align: center;
+  border-top: 1px solid var(--border); margin-top: 48px; padding: 40px 0 24px;
+  background: var(--surface);
+  color: var(--muted); font-size: 0.95rem;
+}
+.footer-grid {
+  display: grid; gap: 32px;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+}
+.footer-brand p { margin: 8px 0 0; max-width: 280px; line-height: 1.55; }
+.footer-title {
+  margin: 0 0 10px; font-weight: 800; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text);
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer-col a { color: var(--muted); text-decoration: none; }
+.footer-col a:hover { color: var(--accent); text-decoration: underline; }
+.footer-bottom {
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font-size: 0.85rem;
+}
+.footer-bottom p { margin: 0; }
+
+/* Info pages (About, Contact, legal) */
+.page { padding: 48px 0 16px; }
+.page h1 { margin-bottom: 12px; }
+.page h2 { font-size: 1.3rem; margin: 36px 0 8px; }
+.page ul { padding-left: 22px; }
+.page li { margin-bottom: 6px; }
+.page-lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 8px; }
+.page-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+.contact-card {
+  margin: 28px 0; padding: 24px; text-align: center;
+  background: var(--accent-soft); border-radius: var(--radius);
+}
+.contact-label { margin: 0; color: var(--muted); font-weight: 600; }
+.contact-email { margin: 4px 0 0; font-size: 1.4rem; font-weight: 800; overflow-wrap: anywhere; }
+.not-found { text-align: center; padding: 40px 0; }
+.not-found-icon { font-size: 4rem; margin: 0; line-height: 1; }
+
+@media (max-width: 800px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
 /* Toast */
