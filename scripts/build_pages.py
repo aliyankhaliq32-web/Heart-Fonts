@@ -47,8 +47,13 @@ def header_html(h, b, logo, active=""):
             </button>
             <div class="dropdown-menu">
               <a href="{h}#generator"><span aria-hidden="true">♡</span> Heart Font Generator</a>
-              <a href="{h}#symbols"><span aria-hidden="true">❤</span> Heart Symbols</a>
-              <a href="{h}#guide"><span aria-hidden="true">✎</span> Heart Fonts Guide</a>
+              <a href="{b}tools/heart-symbols.html"><span aria-hidden="true">❤</span> Heart Symbols</a>
+              <a href="{b}tools/heart-text-art.html"><span aria-hidden="true">✦</span> Heart Text Art</a>
+              <a href="{b}tools/heart-bio-generator.html"><span aria-hidden="true">✎</span> Heart Bio Generator</a>
+              <a href="{b}tools/heart-name-decorator.html"><span aria-hidden="true">ʚɞ</span> Heart Name Decorator</a>
+              <a href="{b}tools/heart-divider-maker.html"><span aria-hidden="true">―</span> Heart Divider Maker</a>
+              <a href="{b}tools/bio-character-counter.html"><span aria-hidden="true">#</span> Bio Character Counter</a>
+              <a href="{b}tools/"><span aria-hidden="true">→</span> All heart tools</a>
             </div>
           </div>
         </nav>
@@ -122,7 +127,10 @@ __AI__
         <p class="footer-title">Font tools</p>
         <ul>
           <li><a href="{h}#generator">Heart Font Generator</a></li>
-          <li><a href="{h}#symbols">Heart Symbols</a></li>
+          <li><a href="{b}tools/heart-symbols.html">Heart Symbols</a></li>
+          <li><a href="{b}tools/heart-bio-generator.html">Heart Bio Generator</a></li>
+          <li><a href="{b}tools/heart-name-decorator.html">Heart Name Decorator</a></li>
+          <li><a href="{b}tools/">All Heart Tools</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-label="Guides">
@@ -601,27 +609,212 @@ for post in POSTS:
                  h="../", b="../", logo="../", extra_head=extra, css_base="../", wrap="wrap post-wrap")
     (ROOT / "blog" / post["slug"]).write_text(out, encoding="utf-8")
     print("wrote blog/" + post["slug"])
-    cards.append(f"""  <li class="post-card">
-    <a class="post-card-cover" href="{post['slug']}" tabindex="-1" aria-hidden="true"><img src="../{post['cover']}" alt="" width="{cw}" height="{ch}" loading="lazy"></a>
-    <div class="post-card-body">
-      <p class="page-meta"><span class="post-chip">{post['category']}</span> <time datetime="{post['date']}">{post['date_text']}</time> · {mins} min read</p>
+    cat = post["category"]
+    cards.append(f"""  <li class="blog-card cat-{_slug(cat)}">
+    <a class="blog-card-cover" href="{post['slug']}" tabindex="-1" aria-hidden="true">
+      <img src="../{post['cover']}" alt="" width="{cw}" height="{ch}" loading="lazy">
+      <span class="blog-card-tag">♡ {_html.escape(cat)}</span>
+    </a>
+    <div class="blog-card-body">
+      <p class="blog-card-meta"><time datetime="{post['date']}">{post['date_text']}</time> · {mins} min read</p>
       <h2><a href="{post['slug']}">{_html.escape(title)}</a></h2>
       <p>{_html.escape(post['excerpt'])}</p>
-      <a class="read-more" href="{post['slug']}" aria-label="Read {_html.escape(title)}">Read more →</a>
+      <a class="blog-card-more" href="{post['slug']}" aria-label="Read {_html.escape(title)}">Read guide <span aria-hidden="true">→</span></a>
     </div>
   </li>""")
 
+n = len(POSTS)
+latest = max(POSTS, key=lambda p: p["date"])["date_text"]
 blog_body = f"""
-<h1>Heart Fonts Blog</h1>
-<p class="page-lead">Tips, ideas, and guides for decorating your text with hearts.</p>
-<ul class="post-list">
+<header class="blog-hero">
+  <span class="post-chip">♡ The Heart Fonts Journal</span>
+  <h1 class="blog-title">Heart Fonts Blog</h1>
+  <p class="blog-lead">Simple guides, ideas, and tips for decorating your bios, captions, usernames, and messages with hearts.</p>
+</header>
+<section class="blog-intro" aria-label="About this blog">
+  <div class="blog-intro-text">
+    <p>This blog covers everything about decorating text with hearts: what heart fonts are and how they work, step-by-step guides for apps like TikTok, WhatsApp, and Facebook, heart symbols you can copy, and tips to keep your text stylish <em>and</em> easy to read.</p>
+    <p>Every guide is written by the <strong>Heart Fonts team</strong>, the same people who build the free heart font generator. We keep each guide short and clear, with examples you can copy straight away.</p>
+    <p>Browse {n} guide{"s" if n != 1 else ""} below, or open the free <a href="../#generator">heart font generator</a> first to create your text, then come back here for ideas on where to use it.</p>
+  </div>
+  <ul class="blog-stats">
+    <li><strong>{n}</strong><span>guide{"s" if n != 1 else ""}</span></li>
+    <li><strong>100%</strong><span>free</span></li>
+    <li><strong>{latest.split(",")[0].replace(latest.split()[0], latest.split()[0][:3])}</strong><span>last updated</span></li>
+  </ul>
+</section>
+<ul class="blog-grid">
 {chr(10).join(cards)}
 </ul>
 """
 (ROOT / "blog" / "index.html").write_text(
     render("blog/", "Blog", "Tips, ideas, and guides for using heart fonts and heart symbols in your bios, captions, and messages.",
-           blog_body, h="../", b="../", logo="../", css_base="../"), encoding="utf-8")
+           blog_body, h="../", b="../", logo="../", css_base="../", wrap="wrap"), encoding="utf-8")
 print("wrote blog/index.html")
+
+# ---------- Heart tools ----------
+def _chips(items):
+    return "".join(f'<button type="button" class="sym-chip" data-copy="{_html.escape(x, quote=True)}" aria-label="Copy {_html.escape(x, quote=True)}">{_html.escape(x)}</button>' for x in items)
+
+SYMBOL_GROUPS = [
+    ("Classic hearts", "♥ ♡ ❤ ❥ ❣ ❦ ❧ ☙ ღ ♥︎ ❤︎ ❣︎".split()),
+    ("Emoji hearts", "❤️ 🧡 💛 💚 💙 🩵 💜 🩷 🤎 🖤 🩶 🤍 💖 💗 💓 💞 💕 💘 💝 💟 ❣️ 💔 ❤️‍🔥 ❤️‍🩹 ♥️ 💌 🫶 🥰 😍 😘 😻 💑 💏 🌹".split()),
+    ("Cute heart combos", ["ʚ♡ɞ", "ε♡з", "꒰♡꒱", "₊˚⊹♡", "⋆｡°✩♡", "˚ʚ♡ɞ˚", "⊹♡⊹", "♡〜", "♥‿♥", "❤‿❤", "<3", "</3", "♡ᵕ̈", "✿♡✿", "⋆♡⋆", "♡⸝⸝", "♡̷", "❥❥❥", "♡♡♡"]),
+    ("Heart text faces", ["(っ◔◡◔)っ ♥", "( ˘ ³˘)♥", "(◍•ᴗ•◍)❤", "♡＾▽＾♡", "(♡˙︶˙♡)", "(｡♥‿♥｡)", "(´｡• ᵕ •｡`) ♡", "(˶ᵔ ᵕ ᵔ˶)♡", "(づ｡◕‿‿◕｡)づ ♡", "♡ (˘▽˘>ԅ( ˘⌣˘)", "(ﾉ´ з `)ノ ♡", "( ´ ▽ ` ).｡ｏ♡"]),
+    ("Arrows and sparkles", ["➳♥", "♡➶", "➵♡", "✧♡✧", "⋆♡˚", "✦♡✦", "❀♡❀", "☆♡☆", "♡⋆｡˚", "°❀⋆.ೃ࿔*♡", "·͙⁺˚*•̩̩͙✩♡"]),
+]
+_SYM_COUNT = sum(len(g) for _, g in SYMBOL_GROUPS)
+
+DIVIDERS = ["♡ ─────── ♡ ─────── ♡", "─── ⋆⋅♡⋅⋆ ───", "♥━━━━━━♥━━━━━━♥", "·͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙⁺˚*•̩̩͙♡", "❤️ ~ ~ ~ ❤️ ~ ~ ~ ❤️",
+            "⋆｡°✩ ♡ ✩°｡⋆", "꒰ ♡ ꒱ ─── ꒰ ♡ ꒱ ─── ꒰ ♡ ꒱", "ʚ♡ɞ ・ ʚ♡ɞ ・ ʚ♡ɞ", "♡ ･ﾟ✧ ♡ ･ﾟ✧ ♡", "─────── ❥ ───────",
+            "❀ ── ♡ ── ❀ ── ♡ ── ❀", "♡ · ♡ · ♡ · ♡ · ♡", "💗━━━━━━━━💗", "⊹ ࣪ ˖ ♡ ˖ ࣪ ⊹", "♥ ♡ ♥ ♡ ♥ ♡ ♥"]
+DIVIDERS = [d for d in DIVIDERS if "ﾟ" not in d]  # halfwidth marks show as boxes on some phones
+
+TOOLS = [
+    {"slug": "heart-symbols", "name": "Heart Symbols", "sub": f"{_SYM_COUNT} hearts to copy",
+     "title": "Heart Symbols to Copy and Paste",
+     "desc": f"Copy and paste {_SYM_COUNT} heart symbols: ♡ ♥ ❤ ❥, emoji hearts, cute heart combos, and heart text faces. One tap to copy.",
+     "lead": "Tap any heart to copy it, then paste it into your bio, caption, username, or message.",
+     "steps": ["Find a heart you like in the groups below.", "Tap it once to copy it.", "Paste it anywhere: Instagram, TikTok, WhatsApp, Facebook, or a document."],
+     "note": "Classic hearts like ♥ and ♡ work almost everywhere. Some newer emoji hearts (🩷 🩵 🩶) and rare combos may show as boxes on older phones, so check before you post.",
+     "ui": "".join(f'<section class="sym-group"><h2>{t}</h2><div class="sym-chips{"" if i < 2 else " is-text"}">{_chips(g)}</div></section>' for i, (t, g) in enumerate(SYMBOL_GROUPS))},
+    {"slug": "heart-text-art", "name": "Heart Text Art", "sub": "Big hearts made of emojis",
+     "title": "Heart Text Art Generator",
+     "desc": "Make big heart text art from emojis. Pick a heart, a background, and a size, then copy and paste your heart art into any chat.",
+     "lead": "Build a big heart out of emojis and send it in any chat. Pick your colors and size, then copy.",
+     "steps": ["Choose the heart emoji to fill the shape.", "Choose a background emoji and a size.", "Tap Copy heart art and paste it into a chat or comment."],
+     "note": "Heart art looks best in chat apps like WhatsApp and Messenger. Small sizes fit better on phones, and some apps may wrap very wide art onto extra lines.",
+     "ui": """<div class="tool-box">
+  <div class="tool-field"><span class="tool-label">Heart</span><div class="seg" data-seg="fill">""" + "".join(f'<button type="button" class="seg-btn{" is-on" if i == 0 else ""}" data-v="{e}">{e}</button>' for i, e in enumerate("❤️ 💗 💜 💙 🖤 🧡".split())) + """</div></div>
+  <div class="tool-field"><span class="tool-label">Background</span><div class="seg" data-seg="bg">""" + "".join(f'<button type="button" class="seg-btn{" is-on" if i == 0 else ""}" data-v="{e}">{e}</button>' for i, e in enumerate("🤍 ⬜ 🌸 ✨ 🩷".split())) + """</div></div>
+  <div class="tool-field"><span class="tool-label">Size</span><div class="seg" data-seg="size"><button type="button" class="seg-btn is-on" data-v="s">Small</button><button type="button" class="seg-btn" data-v="m">Medium</button><button type="button" class="seg-btn" data-v="l">Large</button></div></div>
+  <pre class="art-preview" id="art-out" aria-live="polite"></pre>
+  <button type="button" class="btn-primary tool-copy" id="art-copy" data-copy="">Copy heart art</button>
+</div>"""},
+    {"slug": "heart-bio-generator", "name": "Heart Bio Generator", "sub": "Bios with your name",
+     "title": "Heart Bio Generator for Instagram and TikTok",
+     "desc": "Generate cute, aesthetic, romantic, and minimal bios with hearts for Instagram, TikTok, and WhatsApp. Add your name and interests, then copy.",
+     "lead": "Type your name and a few things you love, pick a vibe, and copy a ready-made bio with hearts.",
+     "steps": ["Type your name and, if you like, a few interests separated by commas.", "Pick a vibe: cute, aesthetic, romantic, or minimal.", "Tap a bio to copy it, then paste it into your profile."],
+     "note": "Each bio shows its length so you can check it fits. TikTok bios allow 80 characters, Instagram 150, WhatsApp About 139, and Facebook 101.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid2">
+    <label class="tool-field"><span class="tool-label">Your name</span><input class="tool-input" id="bio-name" type="text" value="Sara" maxlength="30" autocomplete="off"></label>
+    <label class="tool-field"><span class="tool-label">Interests (optional)</span><input class="tool-input" id="bio-int" type="text" placeholder="coffee, books, music" maxlength="60" autocomplete="off"></label>
+  </div>
+  <div class="tool-field"><span class="tool-label">Vibe</span><div class="seg" data-seg="vibe"><button type="button" class="seg-btn is-on" data-v="cute">Cute</button><button type="button" class="seg-btn" data-v="aesthetic">Aesthetic</button><button type="button" class="seg-btn" data-v="romantic">Romantic</button><button type="button" class="seg-btn" data-v="minimal">Minimal</button></div></div>
+</div>
+<ul class="out-list" id="bio-out" aria-live="polite"></ul>"""},
+    {"slug": "heart-name-decorator", "name": "Heart Name Decorator", "sub": "Your name in heart frames",
+     "title": "Heart Name Decorator: Cute Name Frames with Hearts",
+     "desc": "Decorate your name with heart frames like ꒰ name ꒱ and ʚ♡ɞ. Pick a letter style and copy your decorated name for games and social media.",
+     "lead": "Type your name and get it wrapped in dozens of cute heart frames. Tap one to copy.",
+     "steps": ["Type your name or nickname.", "Pick a letter style: plain, script, bold, and more.", "Tap a decorated name to copy it."],
+     "note": "Many apps don't allow symbols in usernames (like your TikTok @username or Facebook name). Use decorated names in display names, bios, and game nicknames instead.",
+     "ui": """<div class="tool-box">
+  <label class="tool-field"><span class="tool-label">Your name</span><input class="tool-input" id="dec-name" type="text" value="Ayesha" maxlength="30" autocomplete="off"></label>
+  <div class="tool-field"><span class="tool-label">Letter style</span><div class="seg" data-seg="font"><button type="button" class="seg-btn is-on" data-v="plain">Plain</button><button type="button" class="seg-btn" data-v="script">𝓢𝓬𝓻𝓲𝓹𝓽</button><button type="button" class="seg-btn" data-v="bold">𝐁𝐨𝐥𝐝</button><button type="button" class="seg-btn" data-v="italic">𝘐𝘵𝘢𝘭𝘪𝘤</button><button type="button" class="seg-btn" data-v="smallcaps">ꜱᴍᴀʟʟ</button></div></div>
+</div>
+<ul class="out-list out-grid" id="dec-out" aria-live="polite"></ul>"""},
+    {"slug": "heart-divider-maker", "name": "Heart Divider Maker", "sub": "Lines for posts and bios",
+     "title": "Heart Divider Maker: Text Dividers with Hearts",
+     "desc": "Make heart text dividers and borders for Instagram captions, bios, and messages. Copy ready-made heart dividers or build your own.",
+     "lead": "Split up captions, bios, and long messages with pretty heart lines. Build your own or copy a ready-made one.",
+     "steps": ["Pick a heart, a line style, and how many hearts you want.", "Copy your divider from the preview.", "Or tap any ready-made divider below to copy it."],
+     "note": "Dividers look best on their own line. On narrow phone screens, shorter dividers stay on one line.",
+     "ui": """<div class="tool-box">
+  <div class="tool-field"><span class="tool-label">Heart</span><div class="seg" data-seg="sym">""" + "".join(f'<button type="button" class="seg-btn{" is-on" if i == 0 else ""}" data-v="{e}">{e}</button>' for i, e in enumerate("♡ ♥ ❤️ ❥ ʚ♡ɞ 💗".split())) + """</div></div>
+  <div class="tool-field"><span class="tool-label">Line</span><div class="seg" data-seg="line"><button type="button" class="seg-btn is-on" data-v="───">───</button><button type="button" class="seg-btn" data-v="━━━">━━━</button><button type="button" class="seg-btn" data-v="· · ·">· · ·</button><button type="button" class="seg-btn" data-v="~ ~ ~">~ ~ ~</button><button type="button" class="seg-btn" data-v="⋆">⋆</button><button type="button" class="seg-btn" data-v=" ">none</button></div></div>
+  <div class="tool-field"><span class="tool-label">Hearts: <b id="div-n-val">3</b></span><input type="range" id="div-n" min="2" max="7" value="3"></div>
+  <button type="button" class="divider-preview" id="div-out" data-copy="" aria-live="polite"></button>
+</div>
+<h2 class="tool-subhead">Ready-made dividers</h2>
+<ul class="out-list">""" + "".join(f'<li><button type="button" class="out-item" data-copy="{_html.escape(d, quote=True)}"><span class="out-text">{_html.escape(d)}</span><span class="out-copy">Copy</span></button></li>' for d in DIVIDERS) + "</ul>"},
+    {"slug": "bio-character-counter", "name": "Bio Character Counter", "sub": "Check if your bio fits",
+     "title": "Bio Character Counter for TikTok, Instagram, WhatsApp and Facebook",
+     "desc": "Count the characters in your bio and see if it fits TikTok, Instagram, WhatsApp, Facebook, and X limits, including fancy heart fonts.",
+     "lead": "Paste your bio or name to see if it fits each app's limit. Fancy letters are counted too.",
+     "steps": ["Paste or type your bio, name, or caption in the box.", "Check the bars: green fits, amber may not fit, red is too long.", "Shorten your text until every app you need is green."],
+     "note": "Fancy letters (like 𝓢𝓪𝓻𝓪) and many emojis are stored as two characters, and some apps count them that way. That's why we show both counts and mark close calls in amber. App limits can change, so treat these as a guide.",
+     "ui": """<div class="tool-box">
+  <label class="tool-field"><span class="tool-label">Your text</span><textarea class="tool-input tool-textarea" id="cc-text" rows="4">♡ 𝓢𝓪𝓻𝓪 ♡ coffee · books · love</textarea></label>
+  <ul class="cc-stats">
+    <li><strong id="cc-chars">0</strong><span>characters</span></li>
+    <li><strong id="cc-units">0</strong><span>as some apps count</span></li>
+    <li><strong id="cc-words">0</strong><span>words</span></li>
+    <li><strong id="cc-lines">0</strong><span>lines</span></li>
+  </ul>
+  <ul class="cc-limits" id="cc-limits"></ul>
+</div>"""},
+]
+
+def tool_cards(items, base):
+    return "\n".join(f"""  <li class="tool-card"><a href="{base}tools/{t['slug']}.html">
+    <span class="tool-card-img"><img src="{base}images/tools/{t['slug']}.svg" alt="" width="600" height="400" loading="lazy"></span>
+    <span class="tool-card-title">{t['name']}</span>
+    <span class="tool-card-sub">{_html.escape(t['sub'])}</span>
+  </a></li>""" for t in items)
+
+(ROOT / "tools").mkdir(exist_ok=True)
+for t in TOOLS:
+    others = [o for o in TOOLS if o is not t]
+    steps = "".join(f"<li>{_html.escape(s)}</li>" for s in t["steps"])
+    body = f"""
+<header class="tool-hero">
+  <p class="breadcrumb"><a href="./">← All tools</a></p>
+  <span class="post-chip">♡ Free tool</span>
+  <h1>{_html.escape(t['title'])}</h1>
+  <p class="post-lead">{_html.escape(t['lead'])}</p>
+</header>
+<div class="tool-main" data-tool="{t['slug']}">
+{t['ui']}
+</div>
+<section class="tool-info">
+  <h2>How to use it</h2>
+  <ol class="step-list">{steps}</ol>
+  <p class="tool-note"><strong>Good to know:</strong> {_html.escape(t['note'])}</p>
+  <p>Want your whole name in heart fonts? Try the free <a href="../#generator">heart font generator</a>.</p>
+</section>
+<section class="tool-more">
+  <h2>More heart tools</h2>
+  <ul class="tool-grid">
+{tool_cards(others, "../")}
+  </ul>
+</section>
+"""
+    extra = '  <script src="../js/tools.js" defer></script>'
+    out = render(f"tools/{t['slug']}.html", t["title"], t["desc"], body, h="../", b="../", logo="../",
+                 extra_head=extra, css_base="../", wrap="wrap tool-wrap")
+    (ROOT / "tools" / f"{t['slug']}.html").write_text(out, encoding="utf-8")
+    print(f"wrote tools/{t['slug']}.html")
+
+tools_index = f"""
+<header class="blog-hero">
+  <span class="post-chip">♡ Free heart tools</span>
+  <h1 class="blog-title">Heart Tools</h1>
+  <p class="blog-lead">Simple, free tools for decorating your names, bios, captions, and messages with hearts. Everything runs in your browser.</p>
+</header>
+<ul class="tool-grid">
+{tool_cards(TOOLS, "../")}
+</ul>
+<p class="tool-index-cta">Looking for heart fonts for your name? <a href="../#generator">Open the heart font generator ♡</a></p>
+"""
+(ROOT / "tools" / "index.html").write_text(
+    render("tools/", "Free Heart Tools", "Free heart tools: heart symbols, heart text art, bio generator, name decorator, divider maker, and bio character counter.",
+           tools_index, h="../", b="../", logo="../", css_base="../", wrap="wrap"), encoding="utf-8")
+print("wrote tools/index.html")
+
+HOME_TOOLS = f"""<!-- TOOLS:START -->
+    <section class="home-tools" id="tools">
+      <div class="wrap">
+        <h2>More free heart tools</h2>
+        <p class="muted">Symbols, text art, bios, name frames, and more, all free and ready to copy.</p>
+        <ul class="tool-grid">
+{tool_cards(TOOLS, "")}
+        </ul>
+      </div>
+    </section>
+    <!-- TOOLS:END -->"""
 
 # ---------- Homepage header + footer ----------
 index = ROOT / "index.html"
@@ -629,6 +822,11 @@ src = index.read_text(encoding="utf-8")
 src, n1 = re.subn(r'  <header class="site-header">.*?</header>', header_html("", "", "./", "home"), src, flags=re.S)
 src, n2 = re.subn(r'  <footer class="site-footer">.*?</footer>', FOOTER.format(h="", b="", logo="./"), src, flags=re.S)
 assert n1 == 1 and n2 == 1
+if "<!-- TOOLS:START -->" in src:
+    src = re.sub(r"<!-- TOOLS:START -->.*?<!-- TOOLS:END -->", lambda _: HOME_TOOLS, src, flags=re.S)
+else:
+    src = src.replace('    <section class="symbols" id="symbols">', "    " + HOME_TOOLS + '\n\n    <section class="symbols" id="symbols">', 1)
+assert src.count("<!-- TOOLS:START -->") == 1
 if "js/site.js" not in src:
     src = src.replace('  <link rel="stylesheet" href="css/style.css">',
         '  <link rel="stylesheet" href="css/style.css">\n'
@@ -639,8 +837,9 @@ index.write_text(src, encoding="utf-8")
 print("updated index.html header + footer")
 
 # ---------- Sitemap ----------
-pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["about.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
+pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["tools/"] + ["tools/" + t["slug"] + ".html" for t in TOOLS] + ["about.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
 LASTMOD = {"blog/" + p["slug"]: p["date"] for p in POSTS}
+LASTMOD.update({"tools/": "2026-12-16", **{"tools/" + t["slug"] + ".html": "2026-12-16" for t in TOOLS}})
 LASTMOD[""] = LASTMOD["blog/"] = max(p["date"] for p in POSTS)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 sm += [f"  <url><loc>https://www.heartfonts.app/{p}</loc><lastmod>{LASTMOD.get(p, '2026-12-15')}</lastmod></url>" for p in pages]

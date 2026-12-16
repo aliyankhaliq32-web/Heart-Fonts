@@ -121,7 +121,7 @@
       var value = el.getAttribute('data-copy');
       var done = function () {
         el.classList.add('is-copied');
-        toast('Copied ' + value);
+        toast(value.length > 32 || value.indexOf('\n') > -1 ? 'Copied ♡' : 'Copied ' + value);
         setTimeout(function () { el.classList.remove('is-copied'); }, 1400);
       };
       if (navigator.clipboard && window.isSecureContext) {

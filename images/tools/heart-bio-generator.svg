@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="t">
+  <title id="t">A profile card with a bio decorated with hearts</title>
+  <defs><path id="h" d="M0 9s-9-5.5-9-11.6C-9-6.1-6.5-8.4-3.6-8.4-1.9-8.4-.7-7.6 0-6.3c.7-1.3 1.9-2.1 3.6-2.1C6.5-8.4 9-6.1 9-2.6 9 3.5 0 9 0 9z"/> <filter id="s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5e3354" flood-opacity="0.13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9df"/><stop offset="1" stop-color="#f4d6c6"/></linearGradient><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9b9a6"/><stop offset="1" stop-color="#c98d9f"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="560" cy="360" r="150" fill="#fff" opacity="0.3"/>
+  <rect x="130" y="40" width="340" height="320" rx="28" fill="#fff" filter="url(#s)"/>
+  <circle cx="300" cy="112" r="44" fill="url(#av)"/>
+  <use href="#h" transform="translate(300 114) scale(2.2)" fill="#fff"/>
+  <text x="300" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="30" fill="#5e3354">ʚ♡ɞ Sara ʚ♡ɞ</text>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
+    <text x="300" y="224" font-size="17" fill="#6e6168">coffee · books · music</text>
+    <text x="300" y="250" font-size="17" fill="#6e6168">soft heart, big dreams ♡</text>
+    <rect x="186" y="280" width="228" height="44" rx="22" fill="#f6e6dd"/>
+    <text x="300" y="308" font-size="15" font-weight="800" fill="#a0603f">48 / 80 characters ✓</text>
+  </g>
+</svg>
