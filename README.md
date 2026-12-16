@@ -60,4 +60,3 @@ The header, footer, info pages, and blog are all built by `scripts/build_pages.p
 ## Deployment
 
 The site is hosted on Vercel at https://www.heartfonts.app (the domain `heartfonts.app` redirects there) and updates automatically every time changes are pushed to the `main` branch on GitHub.
-# y999
