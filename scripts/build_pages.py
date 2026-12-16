@@ -19,6 +19,32 @@ UPDATED = "December 15, 2026"
 def _active(k, active):
     return ' class="is-active" aria-current="page"' if k == active else ""
 
+MEGA_TOOLS = [
+    ("heart-symbols", "Heart Symbols", "Hearts to copy and paste"),
+    ("heart-text-art", "Heart Text Art", "Big hearts made of emojis"),
+    ("heart-bio-generator", "Heart Bio Generator", "Bios with your name"),
+    ("heart-name-decorator", "Heart Name Decorator", "Your name in heart frames"),
+    ("heart-divider-maker", "Heart Divider Maker", "Lines for posts and bios"),
+    ("bio-character-counter", "Bio Character Counter", "Check if your bio fits"),
+    ("love-letter-generator", "Love Letter Generator", "Short letters with both names"),
+    ("heart-emoji-meanings", "Heart Emoji Meanings", "What each heart color means"),
+    ("love-calculator", "Love Calculator", "A just-for-fun love score"),
+    ("couple-name-generator", "Couple Name Generator", "Blend two names together"),
+    ("heart-username-generator", "Heart Username Generator", "Cute names with hearts"),
+    ("heart-caption-generator", "Heart Caption Generator", "Captions for every moment"),
+    ("heart-text-repeater", "Heart Text Repeater", "Repeat hearts or words"),
+    ("heart-text-frame", "Heart Text Frame", "Put your text in a heart border"),
+    ("love-quotes", "Love Quotes", "Short quotes with hearts"),
+    ("relationship-day-counter", "Relationship Day Counter", "Count your days together"),
+]
+
+def _mega_cards(b):
+    return "\n".join(
+        f'                <a class="mega-card" href="{b}tools/{slug}.html">'
+        f'<span class="mega-img"><img src="{b}images/tools/{slug}.svg" alt="" width="600" height="400" loading="lazy"></span>'
+        f'<span class="mega-text"><span class="mega-title">{name}</span><span class="mega-sub">{sub}</span></span></a>'
+        for slug, name, sub in MEGA_TOOLS)
+
 def header_html(h, b, logo, active=""):
     a = lambda k: _active(k, active)
     return f"""  <header class="site-header">
@@ -45,15 +71,14 @@ def header_html(h, b, logo, active=""):
             <button class="dropdown-toggle" type="button" aria-expanded="false">Tools
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="dropdown-menu">
-              <a href="{h}#generator"><span aria-hidden="true">♡</span> Heart Font Generator</a>
-              <a href="{b}tools/heart-symbols.html"><span aria-hidden="true">❤</span> Heart Symbols</a>
-              <a href="{b}tools/heart-text-art.html"><span aria-hidden="true">✦</span> Heart Text Art</a>
-              <a href="{b}tools/heart-bio-generator.html"><span aria-hidden="true">✎</span> Heart Bio Generator</a>
-              <a href="{b}tools/heart-name-decorator.html"><span aria-hidden="true">ʚɞ</span> Heart Name Decorator</a>
-              <a href="{b}tools/heart-divider-maker.html"><span aria-hidden="true">―</span> Heart Divider Maker</a>
-              <a href="{b}tools/bio-character-counter.html"><span aria-hidden="true">#</span> Bio Character Counter</a>
-              <a href="{b}tools/"><span aria-hidden="true">→</span> All heart tools</a>
+            <div class="dropdown-menu mega">
+              <div class="mega-grid">
+{_mega_cards(b)}
+              </div>
+              <div class="mega-foot">
+                <a class="cta-btn" href="{h}#generator"><span aria-hidden="true">♡</span> Open heart font generator</a>
+                <a class="mega-all" href="{b}tools/">See all {len(MEGA_TOOLS)} heart tools →</a>
+              </div>
             </div>
           </div>
         </nav>
@@ -748,6 +773,183 @@ TOOLS = [
 </div>"""},
 ]
 
+EMOJI_MEANINGS = [
+    ("❤️", "Red heart", "Love, romance, and deep care. The classic way to say I love you.", "love romance classic"),
+    ("🩷", "Pink heart", "Gentle, sweet love. Great for crushes, cute messages, and soft vibes.", "love crush cute sweet"),
+    ("🧡", "Orange heart", "Warmth and care without too much romance. Often used between friends.", "friendship care warm"),
+    ("💛", "Yellow heart", "Happiness, friendship, and positivity. A cheerful, friendly heart.", "friendship happy positive"),
+    ("💚", "Green heart", "Growth, nature, and health. Sometimes used playfully for jealousy.", "nature growth health jealous"),
+    ("💙", "Blue heart", "Trust, loyalty, and calm. Often sent to friends and family.", "trust loyalty friendship family calm"),
+    ("🩵", "Light blue heart", "Peace, calm, and soft support. A gentle, relaxed heart.", "calm peace support"),
+    ("💜", "Purple heart", "Compassion and understanding. Very popular with music fans to show love for their idols.", "compassion fan support"),
+    ("🤎", "Brown heart", "Comfort and warmth. Also used to show pride and solidarity.", "comfort warm pride"),
+    ("🖤", "Black heart", "Dark humor, gothic style, or sorrow. Can also mean a love for all things dark.", "sad dark gothic grief"),
+    ("🩶", "Grey heart", "Neutral, calm, low-key feelings. A quiet, understated heart.", "neutral calm quiet"),
+    ("🤍", "White heart", "Pure love, peace, and support, including in times of loss. Popular in minimal aesthetics.", "pure peace support minimal"),
+    ("💔", "Broken heart", "Heartbreak, sadness, or disappointment.", "sad heartbreak breakup"),
+    ("❤️‍🔥", "Heart on fire", "Passion and intense, burning love.", "passion love intense"),
+    ("❤️‍🩹", "Mending heart", "Healing, recovery, and getting better after hard times.", "healing recovery support"),
+    ("💕", "Two hearts", "Love is in the air. Affection between two people.", "love affection couple"),
+    ("💞", "Revolving hearts", "A deep, two-way connection.", "love connection couple"),
+    ("💓", "Beating heart", "Excitement and nervous, fluttery love.", "excited crush love"),
+    ("💗", "Growing heart", "Love that keeps growing. Perfect for a crush.", "crush love growing"),
+    ("💖", "Sparkling heart", "Joy, excitement, and cute, sparkly love.", "cute happy excited"),
+    ("💘", "Heart with arrow", "Falling in love, as if struck by Cupid's arrow.", "crush love cupid valentine"),
+    ("💝", "Heart with ribbon", "A gift of love. Popular on Valentine's Day.", "gift valentine love"),
+    ("💟", "Heart decoration", "A decorative heart, often used as a cute bullet point.", "decoration cute"),
+    ("❣️", "Heart exclamation", "Strong agreement or emphasis on something you love.", "agree emphasis love"),
+    ("🫶", "Heart hands", "Support, gratitude, and love for someone.", "support thanks gratitude love"),
+]
+
+TOOLS += [
+    {"slug": "love-letter-generator", "name": "Love Letter Generator", "sub": "Short letters with both names",
+     "title": "Love Letter Generator with Hearts",
+     "desc": "Write a short love letter in seconds. Add both names, pick a tone (sweet, romantic, funny, or long distance), and copy your letter with hearts.",
+     "lead": "Add both names, pick a tone, and copy a short love letter decorated with hearts.",
+     "steps": ["Type your name and their name.", "Pick a tone: sweet, romantic, funny, or long distance.", "Tap a letter to copy it, then paste it into a message or card."],
+     "note": "Use these letters as a starting point and add one personal detail, like a memory you share. That small touch makes any message feel truly yours.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid2">
+    <label class="tool-field"><span class="tool-label">Your name</span><input class="tool-input" id="lt-from" type="text" value="Ali" maxlength="30" autocomplete="off"></label>
+    <label class="tool-field"><span class="tool-label">Their name</span><input class="tool-input" id="lt-to" type="text" value="Sara" maxlength="30" autocomplete="off"></label>
+  </div>
+  <div class="tool-field"><span class="tool-label">Tone</span><div class="seg" data-seg="tone"><button type="button" class="seg-btn is-on" data-v="sweet">Sweet</button><button type="button" class="seg-btn" data-v="romantic">Romantic</button><button type="button" class="seg-btn" data-v="funny">Funny</button><button type="button" class="seg-btn" data-v="distance">Long distance</button></div></div>
+</div>
+<ul class="out-list" id="lt-out" aria-live="polite"></ul>"""},
+    {"slug": "heart-emoji-meanings", "name": "Heart Emoji Meanings", "sub": "What each heart color means",
+     "title": "Heart Emoji Meanings: What Every Heart Color Means",
+     "desc": "What does each heart emoji mean? Red, pink, orange, yellow, green, blue, purple, black, white and more, with one-tap copy.",
+     "lead": "Find out what each heart emoji usually means, then tap to copy the one you need.",
+     "steps": ["Scroll the list or search for a feeling, like friendship or sad.", "Read what each heart usually means.", "Tap the heart to copy it."],
+     "note": "Emoji meanings aren't strict rules. People use hearts in their own ways, and the meaning can change with the person and the chat.",
+     "ui": """<div class="tool-box">
+  <label class="tool-field"><span class="tool-label">Search</span><input class="tool-input" id="em-search" type="search" placeholder="Try love, friendship, sad, crush..." autocomplete="off"></label>
+</div>
+<ul class="emoji-grid" id="em-list">""" + "".join(
+        f'<li class="emoji-card" data-k="{_html.escape((n + " " + m + " " + k).lower(), quote=True)}"><button type="button" class="emoji-big" data-copy="{e}" aria-label="Copy {_html.escape(n, quote=True)}">{e}</button><div><h2>{_html.escape(n)}</h2><p>{_html.escape(m)}</p></div></li>'
+        for e, n, m, k in EMOJI_MEANINGS) + """</ul>
+<p class="tool-empty" id="em-empty" hidden>No hearts match that search. Try another word.</p>"""},
+    {"slug": "love-calculator", "name": "Love Calculator", "sub": "A just-for-fun love score",
+     "title": "Love Calculator: Test Your Names Just for Fun",
+     "desc": "Type two names and get a fun love score with hearts. A playful love calculator you can share with friends. Just for fun!",
+     "lead": "Type two names to get a playful love score. It's just for fun, so don't take it seriously ♡",
+     "steps": ["Type two names.", "See your love score and a fun message.", "Tap the result to copy it and share it with friends."],
+     "note": "This is a game. The score comes from the letters in the names, not from anything real, and the same two names always get the same score.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid2">
+    <label class="tool-field"><span class="tool-label">First name</span><input class="tool-input" id="lc-a" type="text" value="Sara" maxlength="30" autocomplete="off"></label>
+    <label class="tool-field"><span class="tool-label">Second name</span><input class="tool-input" id="lc-b" type="text" value="Ali" maxlength="30" autocomplete="off"></label>
+  </div>
+  <div class="lc-result">
+    <div class="lc-ring" id="lc-ring"><strong id="lc-pct">0%</strong></div>
+    <p class="lc-msg" id="lc-msg"></p>
+    <button type="button" class="out-item lc-copy" id="lc-copy" data-copy=""><span class="out-text" id="lc-line"></span><span class="out-copy">Copy</span></button>
+  </div>
+</div>"""},
+    {"slug": "couple-name-generator", "name": "Couple Name Generator", "sub": "Blend two names together",
+     "title": "Couple Name Generator: Make Your Ship Name",
+     "desc": "Blend two names into cute couple names and ship names. Get blends plus heart-decorated couple names to copy.",
+     "lead": "Blend two names into cute ship names, plus couple names decorated with hearts.",
+     "steps": ["Type both names.", "Look through the blends and heart couple names.", "Tap your favorite to copy it."],
+     "note": "Some blends sound better than others. Try swapping the names, or using nicknames, to get more ideas.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid2">
+    <label class="tool-field"><span class="tool-label">First name</span><input class="tool-input" id="cn-a" type="text" value="Sara" maxlength="30" autocomplete="off"></label>
+    <label class="tool-field"><span class="tool-label">Second name</span><input class="tool-input" id="cn-b" type="text" value="Adam" maxlength="30" autocomplete="off"></label>
+  </div>
+</div>
+<h2 class="tool-subhead">Blended names</h2>
+<ul class="out-list out-grid" id="cn-blend" aria-live="polite"></ul>
+<h2 class="tool-subhead">Couple names with hearts</h2>
+<ul class="out-list out-grid" id="cn-hearts" aria-live="polite"></ul>"""},
+    {"slug": "heart-username-generator", "name": "Heart Username Generator", "sub": "Cute names with hearts",
+     "title": "Heart Username Generator for Instagram, TikTok and Games",
+     "desc": "Make cute usernames with hearts: display names with heart symbols, plus plain @username ideas that work on every app.",
+     "lead": "Get cute display names with hearts, plus plain @username ideas that every app accepts.",
+     "steps": ["Type your name or nickname, and a word you like if you want.", "Pick a display name with hearts, or a plain @username.", "Tap to copy, then check it's free on the app."],
+     "note": "Most apps only allow letters, numbers, underscores, and periods in @usernames, so those ideas have no hearts. Use the heart versions for your display name.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid2">
+    <label class="tool-field"><span class="tool-label">Your name</span><input class="tool-input" id="un-name" type="text" value="Sara" maxlength="20" autocomplete="off"></label>
+    <label class="tool-field"><span class="tool-label">A word you like (optional)</span><input class="tool-input" id="un-word" type="text" placeholder="love, star, honey" maxlength="15" autocomplete="off"></label>
+  </div>
+</div>
+<h2 class="tool-subhead">Display names with hearts</h2>
+<ul class="out-list out-grid" id="un-display" aria-live="polite"></ul>
+<h2 class="tool-subhead">Plain @username ideas</h2>
+<ul class="out-list out-grid" id="un-handles" aria-live="polite"></ul>"""},
+    {"slug": "heart-caption-generator", "name": "Heart Caption Generator", "sub": "Captions for every moment",
+     "title": "Heart Caption Generator for Instagram and TikTok",
+     "desc": "Cute heart captions for selfies, birthdays, couples, friends, family, and Valentine's Day. Pick an occasion and copy a caption.",
+     "lead": "Pick an occasion and copy a short caption with hearts for your next post.",
+     "steps": ["Pick an occasion, like selfie, birthday, or friends.", "Read through the captions.", "Tap one to copy it, then paste it under your post."],
+     "note": "Short captions work best on TikTok and Instagram. Keep hashtags at the end, in plain text, so people can still find your post.",
+     "ui": """<div class="tool-box">
+  <div class="tool-field"><span class="tool-label">Occasion</span><div class="seg" data-seg="occ"><button type="button" class="seg-btn is-on" data-v="selfie">Selfie</button><button type="button" class="seg-btn" data-v="couple">Couple</button><button type="button" class="seg-btn" data-v="friends">Friends</button><button type="button" class="seg-btn" data-v="birthday">Birthday</button><button type="button" class="seg-btn" data-v="family">Family</button><button type="button" class="seg-btn" data-v="valentine">Valentine's</button></div></div>
+</div>
+<ul class="out-list" id="cap-out" aria-live="polite"></ul>"""},
+    {"slug": "heart-text-repeater", "name": "Heart Text Repeater", "sub": "Repeat hearts or words",
+     "title": "Heart Text Repeater: Repeat Hearts and Text",
+     "desc": "Repeat a heart, emoji, or word up to 100 times, with spaces, new lines, or dots in between. Copy the result in one tap.",
+     "lead": "Repeat a heart, emoji, or word as many times as you like, then copy it.",
+     "steps": ["Type the heart, emoji, or word to repeat.", "Choose how many times and what goes in between.", "Tap Copy text."],
+     "note": "Some apps limit how long a message or comment can be, so very long repeats may get cut off.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid2">
+    <label class="tool-field"><span class="tool-label">Text to repeat</span><input class="tool-input" id="rp-text" type="text" value="♡" maxlength="40" autocomplete="off"></label>
+    <div class="tool-field"><span class="tool-label">Times: <b id="rp-n-val">10</b></span><input type="range" id="rp-n" min="1" max="100" value="10"></div>
+  </div>
+  <div class="tool-field"><span class="tool-label">In between</span><div class="seg" data-seg="sep"><button type="button" class="seg-btn is-on" data-v=" ">Space</button><button type="button" class="seg-btn" data-v="">Nothing</button><button type="button" class="seg-btn" data-v=" · ">Dot</button><button type="button" class="seg-btn" data-v="\\n">New line</button></div></div>
+  <pre class="art-preview rp-preview" id="rp-out" aria-live="polite"></pre>
+  <p class="tool-count" id="rp-count"></p>
+  <button type="button" class="btn-primary tool-copy" id="rp-copy" data-copy="">Copy text</button>
+</div>"""},
+    {"slug": "heart-text-frame", "name": "Heart Text Frame", "sub": "Put your text in a heart border",
+     "title": "Heart Text Frame: Borders for Your Text",
+     "desc": "Put your message inside a cute heart border. Pick a frame style and copy framed text for captions, bios, and messages.",
+     "lead": "Type a short message and put it inside a cute heart border.",
+     "steps": ["Type your message. Each line stays on its own line.", "Pick a frame style.", "Tap Copy framed text and paste it anywhere."],
+     "note": "Frames look best with short lines. Because phone fonts vary, side borders may not line up perfectly, so we keep the frames simple.",
+     "ui": """<div class="tool-box">
+  <label class="tool-field"><span class="tool-label">Your message</span><textarea class="tool-input tool-textarea" id="fr-text" rows="3">Happy Birthday
+love you lots</textarea></label>
+  <div class="tool-field"><span class="tool-label">Frame</span><div class="seg" data-seg="frame"><button type="button" class="seg-btn is-on" data-v="arch">╭ ♡ ╮</button><button type="button" class="seg-btn" data-v="line">♡ ━━ ♡</button><button type="button" class="seg-btn" data-v="cute">ʚ♡ɞ</button><button type="button" class="seg-btn" data-v="stars">⋆ ♡ ⋆</button><button type="button" class="seg-btn" data-v="list">♡ list</button></div></div>
+  <pre class="art-preview fr-preview" id="fr-out" aria-live="polite"></pre>
+  <button type="button" class="btn-primary tool-copy" id="fr-copy" data-copy="">Copy framed text</button>
+</div>"""},
+    {"slug": "love-quotes", "name": "Love Quotes", "sub": "Short quotes with hearts",
+     "title": "Short Love Quotes with Hearts to Copy",
+     "desc": "Short, sweet quotes with hearts about love, friendship, self-love, missing someone, and good morning and good night. Copy in one tap.",
+     "lead": "Pick a topic and copy a short quote decorated with hearts.",
+     "steps": ["Pick a topic.", "Read through the quotes.", "Tap one to copy it for your caption, status, or message."],
+     "note": "These short quotes were written for Heart Fonts. Feel free to use them in your posts, messages, and bios.",
+     "ui": """<div class="tool-box">
+  <div class="tool-field"><span class="tool-label">Topic</span><div class="seg" data-seg="cat"><button type="button" class="seg-btn is-on" data-v="love">Love</button><button type="button" class="seg-btn" data-v="friends">Friendship</button><button type="button" class="seg-btn" data-v="self">Self-love</button><button type="button" class="seg-btn" data-v="miss">Missing you</button><button type="button" class="seg-btn" data-v="day">Good morning &amp; night</button></div></div>
+</div>
+<ul class="out-list" id="q-out" aria-live="polite"></ul>"""},
+    {"slug": "relationship-day-counter", "name": "Relationship Day Counter", "sub": "Count your days together",
+     "title": "Relationship Day Counter: How Long Have You Been Together?",
+     "desc": "Count how many days, weeks, months, and years you've been together. See your next milestone and copy a cute line to share.",
+     "lead": "Pick the day you got together to see how long it's been, plus cute lines to share.",
+     "steps": ["Pick the date you got together.", "Add both names if you like.", "See your days together and tap a line to copy it."],
+     "note": "The count uses today's date on your device. Nothing you enter is sent anywhere.",
+     "ui": """<div class="tool-box">
+  <div class="tool-grid3">
+    <label class="tool-field"><span class="tool-label">Together since</span><input class="tool-input" id="rc-date" type="date"></label>
+    <label class="tool-field"><span class="tool-label">Name 1 (optional)</span><input class="tool-input" id="rc-a" type="text" placeholder="Sara" maxlength="20" autocomplete="off"></label>
+    <label class="tool-field"><span class="tool-label">Name 2 (optional)</span><input class="tool-input" id="rc-b" type="text" placeholder="Ali" maxlength="20" autocomplete="off"></label>
+  </div>
+  <ul class="cc-stats">
+    <li><strong id="rc-days">0</strong><span>days</span></li>
+    <li><strong id="rc-weeks">0</strong><span>weeks</span></li>
+    <li><strong id="rc-months">0</strong><span>months</span></li>
+    <li><strong id="rc-years">0</strong><span>years</span></li>
+  </ul>
+  <p class="rc-next" id="rc-next"></p>
+</div>
+<ul class="out-list" id="rc-out" aria-live="polite"></ul>"""},
+]
+
 def tool_cards(items, base):
     return "\n".join(f"""  <li class="tool-card"><a href="{base}tools/{t['slug']}.html">
     <span class="tool-card-img"><img src="{base}images/tools/{t['slug']}.svg" alt="" width="600" height="400" loading="lazy"></span>
@@ -757,7 +959,8 @@ def tool_cards(items, base):
 
 (ROOT / "tools").mkdir(exist_ok=True)
 for t in TOOLS:
-    others = [o for o in TOOLS if o is not t]
+    i = TOOLS.index(t)
+    others = [TOOLS[(i + k) % len(TOOLS)] for k in range(1, 7)]
     steps = "".join(f"<li>{_html.escape(s)}</li>" for s in t["steps"])
     body = f"""
 <header class="tool-hero">
@@ -792,26 +995,28 @@ tools_index = f"""
 <header class="blog-hero">
   <span class="post-chip">♡ Free heart tools</span>
   <h1 class="blog-title">Heart Tools</h1>
-  <p class="blog-lead">Simple, free tools for decorating your names, bios, captions, and messages with hearts. Everything runs in your browser.</p>
+  <p class="blog-lead">{len(TOOLS)} simple, free tools for decorating your names, bios, captions, and messages with hearts. Everything runs in your browser.</p>
 </header>
-<ul class="tool-grid">
+<ul class="tool-grid tool-grid-4">
 {tool_cards(TOOLS, "../")}
 </ul>
 <p class="tool-index-cta">Looking for heart fonts for your name? <a href="../#generator">Open the heart font generator ♡</a></p>
 """
 (ROOT / "tools" / "index.html").write_text(
-    render("tools/", "Free Heart Tools", "Free heart tools: heart symbols, heart text art, bio generator, name decorator, divider maker, and bio character counter.",
+    render("tools/", "Free Heart Tools", f"{len(TOOLS)} free heart tools: heart symbols, text art, bio and caption generators, name decorator, love calculator, love letters, and more.",
            tools_index, h="../", b="../", logo="../", css_base="../", wrap="wrap"), encoding="utf-8")
 print("wrote tools/index.html")
 
+HOME_PICKS = ["heart-symbols", "heart-bio-generator", "heart-caption-generator", "love-calculator", "heart-name-decorator", "heart-emoji-meanings", "couple-name-generator", "heart-text-art"]
 HOME_TOOLS = f"""<!-- TOOLS:START -->
     <section class="home-tools" id="tools">
       <div class="wrap">
         <h2>More free heart tools</h2>
-        <p class="muted">Symbols, text art, bios, name frames, and more, all free and ready to copy.</p>
+        <p class="muted">Symbols, text art, bios, captions, love letters, and more, all free and ready to copy.</p>
         <ul class="tool-grid">
-{tool_cards(TOOLS, "")}
+{tool_cards([t for t in TOOLS if t["slug"] in HOME_PICKS], "")}
         </ul>
+        <p class="home-tools-more"><a class="btn-primary" href="tools/">See all {len(TOOLS)} heart tools →</a></p>
       </div>
     </section>
     <!-- TOOLS:END -->"""
