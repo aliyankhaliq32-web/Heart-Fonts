@@ -130,6 +130,7 @@ __AI__
         <ul>
           <li><a href="{h}#guide">Heart Fonts Guide</a></li>
           <li><a href="{b}blog/understanding-heart-fonts.html">Understanding Heart Fonts</a></li>
+          <li><a href="{b}blog/heart-fonts-tiktok-whatsapp-facebook.html">Heart Fonts on Apps</a></li>
           <li><a href="{h}#faq">FAQ</a></li>
           <li><a href="{b}blog/">Blog</a></li>
         </ul>
@@ -496,6 +497,22 @@ def md_to_html(md):
 
 POSTS = [
     {
+        "src": "heart-fonts-tiktok-whatsapp-facebook.md",
+        "slug": "heart-fonts-tiktok-whatsapp-facebook.html",
+        "date": "2026-12-16",
+        "date_text": "December 16, 2026",
+        "excerpt": "Step-by-step: where you can paste heart fonts on TikTok, WhatsApp and Facebook, the character limits, and the places they won't work.",
+        "category": "How-to",
+        "cover": "images/blog/heart-fonts-apps-cover.svg",
+        "cover_alt": "Heart fonts on your apps: TikTok, WhatsApp and Facebook, with heart text floating around",
+        "summary": [
+            "Heart fonts are copy-and-paste characters, so the same steps work on every app.",
+            "TikTok: use them in your name, bio, captions and comments, but not in your @username.",
+            "WhatsApp: they work almost everywhere, including your name, About, chats and status.",
+            "Facebook: keep your profile name plain; use hearts in your bio, posts and comments.",
+        ],
+    },
+    {
         "src": "understanding-heart-fonts.md",
         "slug": "understanding-heart-fonts.html",
         "date": "2026-12-15",
@@ -622,8 +639,10 @@ print("updated index.html header + footer")
 
 # ---------- Sitemap ----------
 pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["about.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
+LASTMOD = {"blog/" + p["slug"]: p["date"] for p in POSTS}
+LASTMOD[""] = LASTMOD["blog/"] = max(p["date"] for p in POSTS)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sm += [f"  <url><loc>https://www.heartfonts.app/{p}</loc><lastmod>2026-12-15</lastmod></url>" for p in pages]
+sm += [f"  <url><loc>https://www.heartfonts.app/{p}</loc><lastmod>{LASTMOD.get(p, '2026-12-15')}</lastmod></url>" for p in pages]
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 print("wrote sitemap.xml")

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="t">
+  <title id="t">Where heart fonts work. TikTok: name, bio, captions and comments yes; username no. WhatsApp: name, About, chats, status and group names yes. Facebook: bio, posts, comments and Messenger yes; profile name no.</title>
+  <defs>
+    <g id="ok"><circle r="12" fill="#5f8a6b"/><path d="M-5.5 0.5 L-1.5 4.5 L5.5 -3.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="no"><circle r="12" fill="#b5524f"/><path d="M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="1000" height="470" rx="24" fill="#f7f1ef"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- cards -->
+    <rect x="40" y="40" width="290" height="390" rx="18" fill="#fff" stroke="#e8dde1" stroke-width="2"/>
+    <rect x="355" y="40" width="290" height="390" rx="18" fill="#fff" stroke="#e8dde1" stroke-width="2"/>
+    <rect x="670" y="40" width="290" height="390" rx="18" fill="#fff" stroke="#e8dde1" stroke-width="2"/>
+    <path d="M58 40 H312 A18 18 0 0 1 330 58 V62 H40 V58 A18 18 0 0 1 58 40Z" fill="#a8566f"/>
+    <path d="M373 40 H627 A18 18 0 0 1 645 58 V62 H355 V58 A18 18 0 0 1 373 40Z" fill="#5f8a6b"/>
+    <path d="M688 40 H942 A18 18 0 0 1 960 58 V62 H670 V58 A18 18 0 0 1 688 40Z" fill="#5a7590"/>
+
+    <g font-size="24" font-weight="800">
+      <text x="64" y="104" fill="#8a3f5f">TikTok</text>
+      <text x="379" y="104" fill="#4c7357">WhatsApp</text>
+      <text x="694" y="104" fill="#4a6580">Facebook</text>
+    </g>
+    <g stroke="#f0e7eb" stroke-width="1.5">
+      <line x1="64" y1="124" x2="306" y2="124"/><line x1="379" y1="124" x2="621" y2="124"/><line x1="694" y1="124" x2="936" y2="124"/>
+    </g>
+
+    <g font-size="17" fill="#2b2128">
+      <!-- TikTok -->
+      <use href="#ok" x="78" y="166"/><text x="102" y="172">Name</text>
+      <use href="#no" x="78" y="220"/><text x="102" y="226">@Username</text>
+      <use href="#ok" x="78" y="274"/><text x="102" y="280">Bio</text>
+      <use href="#ok" x="78" y="328"/><text x="102" y="334">Captions</text>
+      <use href="#ok" x="78" y="382"/><text x="102" y="388">Comments</text>
+      <!-- WhatsApp -->
+      <use href="#ok" x="393" y="166"/><text x="417" y="172">Name</text>
+      <use href="#ok" x="393" y="220"/><text x="417" y="226">About</text>
+      <use href="#ok" x="393" y="274"/><text x="417" y="280">Chats</text>
+      <use href="#ok" x="393" y="328"/><text x="417" y="334">Status</text>
+      <use href="#ok" x="393" y="382"/><text x="417" y="388">Group names</text>
+      <!-- Facebook -->
+      <use href="#no" x="708" y="166"/><text x="732" y="172">Profile name</text>
+      <use href="#ok" x="708" y="220"/><text x="732" y="226">Bio</text>
+      <use href="#ok" x="708" y="274"/><text x="732" y="280">Posts</text>
+      <use href="#ok" x="708" y="328"/><text x="732" y="334">Comments</text>
+      <use href="#ok" x="708" y="382"/><text x="732" y="388">Messenger</text>
+    </g>
+    <g font-size="12" fill="#8c7c85" text-anchor="end">
+      <text x="306" y="172">30 chars</text>
+      <text x="306" y="226">letters only</text>
+      <text x="306" y="280">80 chars</text>
+      <text x="621" y="172">25 chars</text>
+      <text x="621" y="226">139 chars</text>
+      <text x="936" y="172">not allowed</text>
+      <text x="936" y="226">101 chars</text>
+    </g>
+  </g>
+</svg>
