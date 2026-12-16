@@ -170,6 +170,7 @@ HEAD = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="gRmDP7SrABEHZvdzvj2UOEymy0AOln8W5wikKqzTDWM">
   <title>{title} | Heart Fonts</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="https://www.heartfonts.app/{slug}">
