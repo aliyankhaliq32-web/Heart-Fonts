@@ -207,7 +207,11 @@ HEAD = """<!DOCTYPE html>
   <title>{title} | Heart Fonts</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="https://www.heartfonts.app/{slug}">
-  {robots}<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+  {robots}<link rel="icon" href="{base}favicon.ico" sizes="48x48">
+  <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{base}apple-touch-icon.png">
+  <link rel="manifest" href="{base}site.webmanifest">
+  <meta name="theme-color" content="#8a3f5f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
