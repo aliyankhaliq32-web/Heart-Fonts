@@ -10,7 +10,7 @@ Usage (from the project folder):
 To add a blog post: write it as a Markdown file in the project folder, add an
 entry for it to POSTS below, then run the script.
 """
-import pathlib, re, sys
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 EMAIL = "contact@heartfonts.app"
@@ -65,7 +65,7 @@ def header_html(h, b, logo, active=""):
           <a href="{logo}"{a("home")}>Home</a>
           <a href="{b}blog/"{a("blog")}>Blog</a>
           <a href="{b}about.html"{a("about")}>About</a>
-          <a href="{h}#faq">FAQ</a>
+          <a href="{b}faq.html"{a("faq")}>FAQ</a>
           <a href="{b}contact.html"{a("contact")}>Contact</a>
           <div class="dropdown">
             <button class="dropdown-toggle" type="button" aria-expanded="false">Tools
@@ -164,7 +164,7 @@ __AI__
           <li><a href="{h}#guide">Heart Fonts Guide</a></li>
           <li><a href="{b}blog/understanding-heart-fonts.html">Understanding Heart Fonts</a></li>
           <li><a href="{b}blog/heart-fonts-tiktok-whatsapp-facebook.html">Heart Fonts on Apps</a></li>
-          <li><a href="{h}#faq">FAQ</a></li>
+          <li><a href="{b}faq.html">FAQ</a></li>
           <li><a href="{b}blog/">Blog</a></li>
         </ul>
       </nav>
@@ -351,10 +351,85 @@ PAGES["contact.html"] = ("Contact Us", "Contact Heart Fonts with questions, feed
     </section>
     <section class="contact-side-card">
       <div class="contact-card-head"><span class="about-icon">{_ICON["help"]}</span><h2>Quick answer</h2></div>
-      <p>Seeing boxes (□) or question marks? The app or device doesn't support that character. Try a simpler style or a common heart like ♥. More in our <a href="./#faq">FAQ</a>.</p>
+      <p>Seeing boxes (□) or question marks? The app or device doesn't support that character. Try a simpler style or a common heart like ♥. More in our <a href="faq.html">FAQ</a>.</p>
     </section>
   </aside>
 </div>
+""")
+
+FAQ_GROUPS = [
+    ("Heart font basics", "free", [
+        ("What are heart fonts?", "Heart fonts are text styles that mix stylish letters with heart symbols like ♡, ♥, and ❤. You type your words once and get many decorated versions you can copy and paste."),
+        ("Are heart fonts real fonts?", "Not quite. They're made from Unicode characters: special styled letters and symbols that phones and computers already know how to show. That's why they keep their look when you paste them into another app."),
+        ("Are heart fonts free to use?", "Yes. The generator and all our tools are free, with no limits. The characters are standard Unicode, so you can copy and paste them anywhere they're supported."),
+        ("Do I need to download or install anything?", "No. Everything runs in your web browser. Open the page, type, and copy."),
+        ("How do I use the heart font generator?", 'Type your text in the box on the <a href="./#generator">generator</a>, scroll through the styles, and tap <strong>Copy</strong> on the one you like. Then paste it into your bio, caption, or message.'),
+    ]),
+    ("Using heart fonts on apps", "do", [
+        ("Do heart fonts work on iPhone and Android?", "Most do. Common symbols like ♡, ♥, and ❤ display almost everywhere. Some rarer decorative characters may not show on older devices."),
+        ("Can I use heart fonts in my Instagram bio?", "Yes. Instagram supports most Unicode characters in the bio and name fields. Your actual @username, however, only allows letters, numbers, periods, and underscores."),
+        ("Can I use heart fonts on TikTok?", 'Yes, in your TikTok name, bio, captions, and comments. Your @username can’t use them. Our <a href="blog/heart-fonts-tiktok-whatsapp-facebook.html">TikTok, WhatsApp and Facebook guide</a> has tips and character limits.'),
+        ("Do heart fonts work on WhatsApp?", "Yes. You can use them in your WhatsApp name, About, status, and chats. Keep in mind WhatsApp names and About have short character limits."),
+        ("Can I use heart fonts in my Facebook name?", "Usually not. Facebook profile names don't allow symbols or styled letters. You can still use heart fonts in your Facebook bio, posts, and comments."),
+    ]),
+    ("Fixing common problems", "help", [
+        ("Why do some heart fonts show as boxes?", "A box (□) or question mark means the device or app doesn't have a character to display that symbol. Try a simpler style, or use common hearts like ♥ or ❤."),
+        ("Why does my heart look different on another phone?", "Each phone and app draws symbols and emoji in its own design. A ❤ may look slightly different on iPhone, Android, and Windows, but it's still the same heart."),
+        ("What's the difference between ♥ and ❤?", "♥ is a text symbol that usually takes the text's color. ❤ often shows as a red emoji heart depending on the device and app."),
+        ("The Copy button doesn't work. What can I do?", "Make sure your browser is up to date and try again. If it still doesn't work, press and hold (or select) the styled text and copy it by hand."),
+        ("Will heart fonts affect my SEO or searchability?", "They can. Styled letters aren't read as normal letters by search engines, so keep important keywords and your real name in plain text."),
+        ("Can screen readers read heart fonts?", "Not always well. Screen readers may read styled letters strangely or skip them. Use heart fonts as decoration and keep important information in plain text."),
+    ]),
+    ("Privacy and support", "private", [
+        ("Do you save the text I type?", 'No. Your text stays in your own browser and is never sent to us or stored. Read more in our <a href="privacy-policy.html">Privacy Policy</a>.'),
+        ("Do I need an account?", "No. There's no sign-up, login, or email needed to use Heart Fonts."),
+        ("Can I suggest a new heart style?", 'Yes, please do! Send your idea through our <a href="contact.html">Contact page</a>.'),
+        ("How can I report a problem?", 'Use the <a href="contact.html">Contact page</a> and tell us your device, browser, the app you pasted into, and which style looked wrong.'),
+    ]),
+]
+FAQ_COUNT = sum(len(g[2]) for g in FAQ_GROUPS)
+
+def _faq_body():
+    out, n = [], 0
+    for title, icon, qs in FAQ_GROUPS:
+        out.append(f'<section class="faq-group">\n  <h2 class="faq-group-title"><span class="about-icon">{_ICON[icon]}</span>{title}</h2>')
+        for q, a in qs:
+            n += 1
+            out.append(f'  <details class="faq-item"><summary><span class="faq-num">{n:02d}</span><span class="faq-q">{q}</span><span class="faq-arrow" aria-hidden="true"></span></summary><div class="faq-a"><p>{a}</p></div></details>')
+        out.append("</section>")
+    return "\n".join(out)
+
+_faq_schema = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+    for _, _, qs in FAQ_GROUPS for q, a in qs]}, ensure_ascii=False, indent=1)
+FAQ_HEAD = f'  <script type="application/ld+json">\n{_faq_schema}\n  </script>'
+
+PAGES["faq.html"] = ("Heart Fonts FAQ", "Answers to common questions about heart fonts: how they work, which apps support them, fixing boxes, privacy, and more.", f"""
+<header class="faq-hero">
+  <span class="faq-hero-chip">♡ Help center</span>
+  <h1>Frequently Asked <span>Questions</span></h1>
+  <p>Everything you need to know about heart fonts: how they work, where you can use them, how to fix boxes, and how we keep your text private.</p>
+  <ul class="faq-hero-stats">
+    <li><span>✦</span>{FAQ_COUNT} questions answered</li>
+    <li><span>◆</span>100% free tool</li>
+    <li><span>◉</span>Privacy-first</li>
+  </ul>
+</header>
+
+<div class="faq-try">
+  <div><strong>Haven't tried the generator yet?</strong><p>Type your name and get dozens of heart styles instantly. Free, no sign-up.</p></div>
+  <a class="btn-primary" href="./#generator">Try it free →</a>
+</div>
+
+<figure class="faq-figure"><img src="images/faq-heart-fonts.svg" alt="A question asking why hearts show as boxes, answered with: try a simpler heart like ♥" width="1000" height="380" loading="lazy"></figure>
+
+{_faq_body()}
+
+<section class="about-cta">
+  <h2>Still have a question?</h2>
+  <p>We're happy to help. Send us a message and we'll get back to you.</p>
+  <p class="about-cta-actions"><a class="btn-primary" href="contact.html">Contact us ♡</a><a class="about-cta-link" href="./#generator">Try the generator →</a></p>
+</section>
 """)
 
 PAGES["privacy-policy.html"] = ("Privacy Policy", "How Heart Fonts handles your information. The text you type stays in your browser and is never sent to us.", f"""
@@ -480,7 +555,7 @@ def render(slug, title, desc, body, h, b, logo, extra_head="", noindex=False, ca
     if slug.startswith("blog"):
         active = "blog"
     else:
-        active = {"about.html": "about", "contact.html": "contact"}.get(slug, "")
+        active = {"about.html": "about", "contact.html": "contact", "faq.html": "faq"}.get(slug, "")
     return (head + header_html(h, b, logo, active)
             + '\n\n  <main class="page">\n    <div class="' + wrap + '">' + body.rstrip()
             + "\n    </div>\n  </main>\n\n" + FOOTER.format(h=h, b=b, logo=logo) + "\n</body>\n</html>\n")
@@ -491,7 +566,7 @@ for slug, (title, desc, body) in PAGES.items():
         body = body.replace('href="./"', 'href="/"')
         out = render(slug, title, desc, body, h="/", b="/", logo="/", noindex=True, canonical=False, css_base="/")
     else:
-        out = render(slug, title, desc, body, h="./", b="", logo="./", wrap="wrap about-wrap" if slug in ("about.html", "contact.html") else "wrap narrow")
+        out = render(slug, title, desc, body, h="./", b="", logo="./", wrap="wrap about-wrap" if slug in ("about.html", "contact.html", "faq.html") else "wrap narrow", extra_head=FAQ_HEAD if slug == "faq.html" else "")
     (ROOT / slug).write_text(out, encoding="utf-8")
     print("wrote", slug)
 
@@ -1134,9 +1209,10 @@ index.write_text(src, encoding="utf-8")
 print("updated index.html header + footer")
 
 # ---------- Sitemap ----------
-pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["tools/"] + ["tools/" + t["slug"] + ".html" for t in TOOLS] + ["about.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
+pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["tools/"] + ["tools/" + t["slug"] + ".html" for t in TOOLS] + ["about.html", "faq.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
 LASTMOD = {"blog/" + p["slug"]: p["date"] for p in POSTS}
 LASTMOD.update({"tools/": "2026-12-16", **{"tools/" + t["slug"] + ".html": "2026-12-16" for t in TOOLS}})
+LASTMOD["faq.html"] = "2026-12-17"
 LASTMOD[""] = LASTMOD["blog/"] = max(p["date"] for p in POSTS)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 sm += [f"  <url><loc>https://www.heartfonts.app/{p}</loc><lastmod>{LASTMOD.get(p, '2026-12-15')}</lastmod></url>" for p in pages]

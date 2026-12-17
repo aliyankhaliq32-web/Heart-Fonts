@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="A question bubble asking why hearts show as boxes, and an answer bubble suggesting a simpler heart">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7eef1"/><stop offset="1" stop-color="#efe1e8"/></linearGradient>
+    <linearGradient id="mul" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8566f"/><stop offset="1" stop-color="#5e3354"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5e3354" flood-opacity="0.14"/></filter>
+  </defs>
+  <rect width="1000" height="380" rx="28" fill="url(#bg)"/>
+  <!-- floating decorations -->
+  <text x="70" y="90" font-family="Georgia, serif" font-size="54" fill="#d9b8c6" font-weight="700">?</text>
+  <text x="900" y="300" font-family="Georgia, serif" font-size="64" fill="#d9b8c6" font-weight="700">?</text>
+  <path d="M905 78s-14-8.4-14-18.1c0-5.4 3.8-8.6 8-8.6 2.7 0 4.8 1.4 6 3.6 1.3-2.2 3.4-3.6 6.1-3.6 4.1 0 7.9 3.2 7.9 8.6 0 9.7-14 18.1-14 18.1z" fill="#c98aa2"/>
+  <path d="M110 320s-10-6-10-13c0-3.9 2.7-6.2 5.7-6.2 1.9 0 3.4 1 4.3 2.6.9-1.6 2.4-2.6 4.3-2.6 3 0 5.7 2.3 5.7 6.2 0 7-10 13-10 13z" fill="#c98aa2"/>
+  <path d="M500 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#e0b25c"/>
+  <path d="M470 336l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#e0b25c"/>
+
+  <!-- question bubble -->
+  <g filter="url(#sh)">
+    <rect x="150" y="70" width="380" height="120" rx="26" fill="#fff"/>
+    <path d="M190 186l-10 34 40-30z" fill="#fff"/>
+  </g>
+  <circle cx="200" cy="130" r="28" fill="url(#mul)"/>
+  <text x="200" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#fff">?</text>
+  <text x="246" y="118" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#a8566f" letter-spacing="1.5">QUESTION</text>
+  <text x="246" y="150" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#3b2433">Why do I see □ □ □ ?</text>
+
+  <!-- answer bubble -->
+  <g filter="url(#sh)">
+    <rect x="440" y="196" width="420" height="120" rx="26" fill="url(#mul)"/>
+    <path d="M820 312l14 34-46-30z" fill="#6c3753"/>
+  </g>
+  <circle cx="492" cy="256" r="28" fill="#fff" opacity="0.18"/>
+  <path d="M492 270s-14-8.4-14-18.1c0-5.4 3.8-8.6 8-8.6 2.7 0 4.8 1.4 6 3.6 1.3-2.2 3.4-3.6 6.1-3.6 4.1 0 7.9 3.2 7.9 8.6 0 9.7-14 18.1-14 18.1z" fill="#fff"/>
+  <text x="538" y="244" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#f3d6e0" letter-spacing="1.5">ANSWER</text>
+  <text x="538" y="276" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Try a simpler heart like ♥ ♡</text>
+
+  <!-- check badge -->
+  <circle cx="860" cy="196" r="22" fill="#4cb874"/>
+  <path d="M850 196l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
