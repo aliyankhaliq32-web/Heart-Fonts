@@ -86,26 +86,67 @@
   </header>
 
   <main class="page">
-    <div class="wrap narrow">
-<h1>Contact Us</h1>
-<p class="page-lead">We'd love to hear from you. Send us your questions, ideas, and feedback.</p>
+    <div class="wrap about-wrap">
+<header class="contact-hero">
+  <span class="about-icon contact-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+  <div>
+    <p class="contact-tags"><span class="post-chip">♡ Support</span><span class="contact-live"><i></i>We read every message</span></p>
+    <h1 class="blog-title">Contact Us</h1>
+    <p class="blog-lead">Have a question, found a bug, or want a new heart style? Write to us and we'll get back to you as soon as we can.</p>
+  </div>
+</header>
 
-<div class="contact-card">
-  <p class="contact-label">Email us at</p>
-  <p class="contact-email"><a href="mailto:contact@heartfonts.app">contact@heartfonts.app</a></p>
-</div>
-
-<h2>What you can contact us about</h2>
-<ul>
-  <li><strong>Style suggestions.</strong> Want a heart style that isn't in the generator yet? Tell us.</li>
-  <li><strong>Bug reports.</strong> If a style looks wrong or the copy button doesn't work, let us know which device, browser, and app you're using.</li>
-  <li><strong>Feedback.</strong> Anything that would make Heart Fonts easier or more fun to use.</li>
-  <li><strong>Privacy or legal questions.</strong> Questions about our <a href="privacy-policy.html">Privacy Policy</a> or <a href="terms.html">Terms of Use</a>.</li>
-  <li><strong>Business inquiries.</strong> Partnerships and other opportunities.</li>
+<ul class="contact-strip">
+  <li><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><div><small>Email</small><a href="mailto:contact@heartfonts.app">contact@heartfonts.app</a></div></li>
+  <li><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4 14.8 4 9.6C4 7 6 5 8.4 5c1.5 0 2.8.7 3.6 1.9C12.8 5.7 14.1 5 15.6 5 18 5 20 7 20 9.6c0 5.2-8 9.9-8 9.9z"/></svg></span><div><small>Best for</small><strong>Style ideas &amp; feedback</strong></div></li>
+  <li><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg></span><div><small>No sign-up</small><strong>Just send an email</strong></div></li>
 </ul>
 
-<h2>Before you write</h2>
-<p>If a heart font shows up as boxes (□) or question marks, the app or device you pasted it into probably doesn't support that character. Try a simpler style or a common heart like ♥. Our <a href="./#faq">FAQ</a> answers this and other common questions.</p>
+<div class="contact-layout">
+  <section class="contact-form-card">
+    <div class="contact-card-head"><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4 14.8 4 9.6C4 7 6 5 8.4 5c1.5 0 2.8.7 3.6 1.9C12.8 5.7 14.1 5 15.6 5 18 5 20 7 20 9.6c0 5.2-8 9.9-8 9.9z"/></svg></span><h2>Send us a message</h2></div>
+    <form class="contact-form" id="contact-form" data-email="contact@heartfonts.app">
+      <div class="contact-row">
+        <label>Your name <b>*</b><input name="name" type="text" placeholder="e.g. Sara" required autocomplete="name"></label>
+        <label>Topic <b>*</b>
+          <select name="topic" required>
+            <option>Heart style suggestion</option>
+            <option>Bug report</option>
+            <option>Feedback</option>
+            <option>Privacy or legal question</option>
+            <option>Business inquiry</option>
+            <option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label>Message <b>*</b><textarea name="message" rows="6" placeholder="Tell us what's on your mind ♡" required></textarea></label>
+      <button class="btn-primary contact-send" type="submit">Open email &amp; send ♡</button>
+      <p class="contact-note">This opens your email app with your message filled in. Nothing is sent until you press send there.</p>
+    </form>
+  </section>
+
+  <aside class="contact-side">
+    <section class="contact-side-card">
+      <div class="contact-card-head"><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><h2>Email us directly</h2></div>
+      <small>General inquiries</small>
+      <p class="contact-email"><a href="mailto:contact@heartfonts.app">contact@heartfonts.app</a></p>
+      <button class="contact-copy" type="button" data-copy="contact@heartfonts.app">Copy email</button>
+    </section>
+    <section class="contact-side-card">
+      <div class="contact-card-head"><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M3.5 13H7M17 13h3.5M4.5 8.5L7.5 10M19.5 8.5L16.5 10M4.5 18.5L7.5 17M19.5 18.5L16.5 17"/></svg></span><h2>Reporting a bug?</h2></div>
+      <p>Please tell us:</p>
+      <ul class="contact-list">
+        <li>Your device and browser</li>
+        <li>The app you pasted into</li>
+        <li>Which heart style looked wrong</li>
+      </ul>
+    </section>
+    <section class="contact-side-card">
+      <div class="contact-card-head"><span class="about-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg></span><h2>Quick answer</h2></div>
+      <p>Seeing boxes (□) or question marks? The app or device doesn't support that character. Try a simpler style or a common heart like ♥. More in our <a href="./#faq">FAQ</a>.</p>
+    </section>
+  </aside>
+</div>
     </div>
   </main>
 

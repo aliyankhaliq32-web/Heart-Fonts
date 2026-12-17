@@ -136,3 +136,17 @@
     });
   }
 })();
+
+// Contact form: open the visitor's email app with the message filled in.
+(function () {
+  var form = document.getElementById("contact-form");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var subject = f.topic.value + " from " + f.name.value.trim();
+    var body = f.message.value.trim() + "\n\n- " + f.name.value.trim();
+    window.location.href = "mailto:" + form.getAttribute("data-email") +
+      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+})();
