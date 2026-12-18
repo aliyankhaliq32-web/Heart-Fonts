@@ -16,7 +16,7 @@ Heart fonts are not fonts you install. They are special Unicode characters, the 
 4. Open TikTok, WhatsApp or Facebook and go to the field you want to change.
 5. Press and hold in the text box, then tap Paste.
 
-![Heart fonts on TikTok, WhatsApp and Facebook](images/blog/heart-fonts-on-apps.svg "The same copied text can decorate a TikTok profile, a WhatsApp chat and a Facebook post.")
+![Three phones showing heart fonts in a profile, a group chat and a photo post](images/blog/heart-fonts-on-apps.jpg "The same copied text can decorate a TikTok profile, a WhatsApp chat and a Facebook post.")
 
 The only thing that changes from app to app is where heart fonts are allowed. Let's go through them one by one.
 

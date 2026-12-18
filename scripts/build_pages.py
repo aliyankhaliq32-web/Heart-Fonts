@@ -41,7 +41,7 @@ MEGA_TOOLS = [
 def _mega_cards(b):
     return "\n".join(
         f'                <a class="mega-card" href="{b}tools/{slug}.html">'
-        f'<span class="mega-img"><img src="{b}images/tools/{slug}.svg" alt="" width="600" height="400" loading="lazy"></span>'
+        f'<span class="mega-img"><img src="{b}images/tools/{slug}.jpg" alt="" width="600" height="400" loading="lazy"></span>'
         f'<span class="mega-text"><span class="mega-title">{name}</span><span class="mega-sub">{sub}</span></span></a>'
         for slug, name, sub in MEGA_TOOLS)
 
@@ -247,7 +247,7 @@ PAGES["about.html"] = ("About Us", "Learn about Heart Fonts, a free tool for tur
   <p class="blog-lead">We make free, simple tools that turn everyday words into heart-decorated text, so your names, bios, and messages feel a little warmer.</p>
 </header>
 
-<figure class="about-figure"><img src="images/about-heart-fonts.svg" width="1000" height="420" alt="Heart Fonts on a laptop and a phone: plain text turned into heart text and shared in a chat"></figure>
+<figure class="about-figure"><img src="images/about-heart-fonts.jpg" width="1500" height="429" alt="A laptop showing Love you in four heart font styles, beside a mug with a heart"></figure>
 
 <ul class="about-stats">
   <li><strong>26</strong><span>heart font styles</span></li>
@@ -428,7 +428,7 @@ PAGES["faq.html"] = ("Heart Fonts FAQ", "Answers to common questions about heart
   <a class="btn-primary" href="./#generator">Try it free →</a>
 </div>
 
-<figure class="faq-figure"><img src="images/faq-heart-fonts.svg" alt="A question asking why hearts show as boxes, answered with: try a simpler heart like ♥" width="1000" height="380" loading="lazy"></figure>
+<figure class="faq-figure"><img src="images/faq-heart-fonts.jpg" alt="Two speech bubbles, one with a question mark and one with a heart" width="1500" height="427" loading="lazy"></figure>
 
 {_faq_body()}
 
@@ -742,8 +742,8 @@ POSTS = [
         "date_text": "December 16, 2026",
         "excerpt": "Step-by-step: where you can paste heart fonts on TikTok, WhatsApp and Facebook, the character limits, and the places they won't work.",
         "category": "How-to",
-        "cover": "images/blog/heart-fonts-apps-cover.svg",
-        "cover_alt": "Heart fonts on your apps: TikTok, WhatsApp and Facebook, with heart text floating around",
+        "cover": "images/blog/heart-fonts-apps-cover.jpg",
+        "cover_alt": "Heart Fonts on Your Apps, with app icons floating above a phone",
         "summary": [
             "Heart fonts are copy-and-paste characters, so the same steps work on every app.",
             "TikTok: use them in your name, bio, captions and comments, but not in your @username.",
@@ -758,8 +758,8 @@ POSTS = [
         "date_text": "December 15, 2026",
         "excerpt": "What heart fonts are, how they work, the most popular styles, and where to use them, plus common mistakes to avoid.",
         "category": "Guide",
-        "cover": "images/blog/heart-fonts-cover.svg",
-        "cover_alt": "Heart fonts: examples of decorated text with hearts floating around the words Heart Fonts",
+        "cover": "images/blog/heart-fonts-cover.jpg",
+        "cover_alt": "The words Heart Fonts in script, with the styles cute, romantic, aesthetic, fancy and minimal",
         "summary": [
             "Heart fonts are copy-and-paste text made from Unicode characters, not real fonts.",
             "Popular styles include cute, aesthetic, romantic, fancy, and minimal.",
@@ -1157,7 +1157,7 @@ love you lots</textarea></label>
 
 def tool_cards(items, base):
     return "\n".join(f"""  <li class="tool-card"><a href="{base}tools/{t['slug']}.html">
-    <span class="tool-card-img"><img src="{base}images/tools/{t['slug']}.svg" alt="" width="600" height="400" loading="lazy"></span>
+    <span class="tool-card-img"><img src="{base}images/tools/{t['slug']}.jpg" alt="" width="600" height="400" loading="lazy"></span>
     <span class="tool-card-title">{t['name']}</span>
     <span class="tool-card-sub">{_html.escape(t['sub'])}</span>
   </a></li>""" for t in items)

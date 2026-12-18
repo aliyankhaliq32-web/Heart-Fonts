@@ -211,6 +211,11 @@
     });
   }
 
+  // ----- Header lifts into a floating card once the page is scrolled -----
+  var floatHeader = function () { header.classList.toggle('is-floating', window.pageYOffset > 24); };
+  window.addEventListener('scroll', floatHeader, { passive: true });
+  floatHeader();
+
   // ----- Back to top button: shows after scrolling down one screen -----
   var topBtn = document.createElement('button');
   topBtn.type = 'button';
@@ -308,3 +313,12 @@
       "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 })();
+
+// Opening the site straight from a folder on your computer (file://) has no server to
+// turn "blog/" into "blog/index.html", so do it here. Does nothing on the live site.
+if (location.protocol === "file:") {
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (a && a.protocol === "file:" && a.pathname.slice(-1) === "/") a.pathname += "index.html";
+  }, true);
+}

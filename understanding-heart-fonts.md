@@ -70,7 +70,7 @@ Some characters may appear differently depending on the device, operating system
 
 There are several ways to use heart-themed typography. Each style creates a different visual impression and works well for different types of content.
 
-![Five popular heart font styles: cute, aesthetic, romantic, fancy, and minimal](images/blog/heart-font-styles.svg "Five popular heart font styles, from cute to minimal.")
+![Five popular heart font styles: cute, aesthetic, romantic, fancy, and minimal](images/blog/heart-font-styles.jpg "Five popular heart font styles, from cute to minimal.")
 
 ### Cute Heart Fonts
 

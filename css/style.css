@@ -96,11 +96,27 @@ a:hover { color: var(--accent-hover); }
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 20;
+  transition: transform 0.3s ease;
+}
+/* The bar itself. After scrolling (.is-floating, set in site.js) it lifts off into a rounded card. */
+.site-header::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; right: 0;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid transparent; border-bottom-color: var(--border);
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.03);
+  transition: left 0.3s ease, right 0.3s ease, border-radius 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
+.site-header.is-floating { transform: translateY(10px); pointer-events: none; }
+.site-header.is-floating > * { pointer-events: auto; }
+.site-header.is-floating::before {
+  left: max(8px, calc(50% - 620px)); right: max(8px, calc(50% - 620px));
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  border-color: var(--border); border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(60, 25, 50, 0.16);
+}
+@media (min-width: 360px) and (max-width: 1239px) { .site-header.is-floating .header-inner { padding: 0 22px; } }
+@media (prefers-reduced-motion: reduce) { .site-header, .site-header::before { transition: none; } }
 .header-inner {
   max-width: 1200px;
   display: flex; align-items: center; gap: 24px; height: 76px;
@@ -271,9 +287,13 @@ a:hover { color: var(--accent-hover); }
 .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
 .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-[id] { scroll-margin-top: 90px; }
+[id] { scroll-margin-top: 104px; }
 
 @media (min-width: 981px) {
+  /* Keeps the menu open while the pointer crosses from the Tools button to it. */
+  .dropdown-toggle { position: relative; }
+  .dropdown:hover .dropdown-toggle::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 28px; }
+  .is-floating .dropdown-menu.mega { top: calc(100% + 8px); border-top: 1px solid var(--border); border-radius: 24px; }
   .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu { display: block; }
 }
 
@@ -289,6 +309,11 @@ a:hover { color: var(--accent-hover); }
     max-height: calc(100vh - 76px); overflow-y: auto;
   }
   .menu-open .site-menu { display: flex; }
+  .is-floating .site-menu {
+    left: 8px; right: 8px; margin-top: 8px; border: 1px solid var(--border); border-radius: 22px;
+    max-height: calc(100vh - 106px);
+  }
+  .is-floating .site-search { left: 8px; right: 8px; margin-top: 8px; border: 1px solid var(--border); border-radius: 22px; }
   .nav { flex-direction: column; align-items: stretch; margin: 0; gap: 2px; }
   .nav > a, .dropdown-toggle { width: 100%; text-align: left; border-radius: 10px; padding: 12px 14px; }
   .dropdown-toggle { justify-content: space-between; }
@@ -507,7 +532,7 @@ h1 {
   background: var(--accent-soft); border-radius: 10px; margin-bottom: 16px;
 }
 .step-num {
-  position: absolute; top: 26px; left: 30px;
+  position: absolute; top: -13px; left: 18px; z-index: 1;
   width: 30px; height: 30px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #a8566f, #5e3354); color: #fff; font-weight: 800; font-size: 0.95rem;
@@ -859,7 +884,7 @@ h1 {
 }
 
 .post-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
-.post-aside { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 16px; }
+.post-aside { position: sticky; top: 106px; display: flex; flex-direction: column; gap: 16px; }
 .toc {
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px;
 }
@@ -1222,7 +1247,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .blog-card-cover { position: relative; display: block; background: #f1e6ea; border-bottom: 1px solid var(--border); }
 .blog-card-cover img { display: block; width: 100%; height: auto; }
 .blog-card-tag {
-  position: absolute; top: 14px; left: 14px;
+  position: absolute; bottom: 10px; left: 14px;
   font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
   color: #fff; background: var(--tag); padding: 5px 12px; border-radius: 999px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -1660,7 +1685,7 @@ details.faq-item { padding: 0;
 
 /* ---------- Homepage live preview ---------- */
 .preview {
-  margin: 0 0 24px; padding: 22px; border-radius: 24px; scroll-margin-top: 92px;
+  margin: 0 0 24px; padding: 22px; border-radius: 24px; scroll-margin-top: 104px;
   background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
 }
 .pv-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 18px; }
