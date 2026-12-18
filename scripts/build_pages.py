@@ -624,7 +624,10 @@ def md_to_html(md):
             out.append(f"<p{cls}>" + inline(text) + "</p>"); para = []
         if lst:
             kind, items = lst
-            if kind == "ul" and all(SYMBOL_ITEM.match(i) for i in items):
+            if kind == "copy":
+                lis = "".join(f'<li><button type="button" class="wish-item" data-copy="{_html.escape(i, quote=True)}"><span>{_html.escape(i)}</span><span class="wish-copy">Copy</span></button></li>' for i in items)
+                out.append(f'<ul class="wish-list">{lis}</ul>')
+            elif kind == "ul" and all(SYMBOL_ITEM.match(i) for i in items):
                 lis = "".join(
                     f'<li><button type="button" class="sl-item" data-copy="{_html.escape(m.group(1), quote=True)}">'
                     f'<span class="sl-sym">{_html.escape(m.group(1))}</span><span class="sl-name">{inline(m.group(2))}</span></button></li>'
@@ -677,6 +680,12 @@ def md_to_html(md):
                     out.append(f'<section class="sub-card"><h3>{inline(text)}</h3>')
                     state["card"] = True
             continue
+        # "+ text" is a whole line the reader can tap to copy.
+        m = re.match(r"\+ (.*)", st)
+        if m:
+            if para: flush()
+            if not lst or lst[0] != "copy": flush(); lst = ("copy", [])
+            lst[1].append(m.group(1)); continue
         m = re.match(r"- (.*)", st)
         if m:
             if para: flush()
@@ -697,6 +706,22 @@ def md_to_html(md):
     return title, "\n".join(out), toc
 
 POSTS = [
+    {
+        "src": "happy-new-year-2027-wishes-captions.md",
+        "slug": "happy-new-year-2027-wishes-captions.html",
+        "date": "2026-12-18",
+        "date_text": "December 18, 2026",
+        "excerpt": "Copy and paste Happy New Year 2027 wishes, captions and bios with hearts for your love, friends, family, Instagram, TikTok and WhatsApp.",
+        "category": "Ideas",
+        "cover": "images/blog/new-year-2027-cover.svg",
+        "cover_alt": "Happy New Year 2027 with heart-shaped fireworks",
+        "summary": [
+            "Tap any wish or caption to copy it, then paste it into your app.",
+            "There are lines for everyone: partner, friends, family, captions and bios.",
+            "Style one line in a heart font and keep the rest plain so it's easy to read.",
+            "Keep hashtags in normal letters so they work properly.",
+        ],
+    },
     {
         "src": "heart-fonts-tiktok-whatsapp-facebook.md",
         "slug": "heart-fonts-tiktok-whatsapp-facebook.html",
