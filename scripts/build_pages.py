@@ -87,13 +87,20 @@ def header_html(h, b, logo, active=""):
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9zM5 15l.7 1.6 1.6.7-1.6.7L5 19.6l-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor"/></svg>
             Generate Hearts
           </a>
-          <span class="header-divider" aria-hidden="true"></span>
-          <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
         </div>
       </div>
+      <form class="site-search" id="site-search" role="search" data-base="{b}" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <input type="search" placeholder="Search…" aria-label="Search Heart Fonts" aria-controls="search-panel" maxlength="60">
+        <div class="search-panel" id="search-panel" hidden></div>
+      </form>
+      <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search" aria-label="Open search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      </button>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
   </header>"""
 
@@ -395,7 +402,7 @@ def _faq_body():
         out.append(f'<section class="faq-group">\n  <h2 class="faq-group-title"><span class="about-icon">{_ICON[icon]}</span>{title}</h2>')
         for q, a in qs:
             n += 1
-            out.append(f'  <details class="faq-item"><summary><span class="faq-num">{n:02d}</span><span class="faq-q">{q}</span><span class="faq-arrow" aria-hidden="true"></span></summary><div class="faq-a"><p>{a}</p></div></details>')
+            out.append(f'  <details class="faq-item" id="q-{n:02d}"><summary><span class="faq-num">{n:02d}</span><span class="faq-q">{q}</span><span class="faq-arrow" aria-hidden="true"></span></summary><div class="faq-a"><p>{a}</p></div></details>')
         out.append("</section>")
     return "\n".join(out)
 
@@ -769,7 +776,7 @@ for post in POSTS:
     title, body_html, toc = md_to_html(md)
     words = len(re.findall(r"\w+", md))
     mins = max(1, round(words / 220))
-    post["title"], post["mins"] = title, mins
+    post["title"], post["mins"], post["toc"] = title, mins, toc
     ld = {
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": title, "description": post["excerpt"],
@@ -1238,6 +1245,32 @@ if "js/site.js" not in src:
     assert "js/site.js" in src
 index.write_text(src, encoding="utf-8")
 print("updated index.html header + footer")
+
+# ---------- Header search index ----------
+# Each entry: [title, url, type, extra searchable text]
+_plain = lambda t: _html.unescape(re.sub(r"<[^>]+>", "", t))
+search = [
+    ["Heart Font Generator", "./#generator", "Tool", "home make create text name cute romantic bold aesthetic kawaii fancy styles copy paste"],
+    ["All Heart Tools", "tools/", "Page", "tools list"],
+    ["Heart Fonts Blog", "blog/", "Page", "guides articles posts"],
+    ["About Us", "about.html", "Page", "mission"],
+    ["Frequently Asked Questions", "faq.html", "Page", "faq help"],
+    ["Contact Us", "contact.html", "Page", "email support message feedback bug"],
+    ["Privacy Policy", "privacy-policy.html", "Page", "data cookies"],
+    ["Terms of Use", "terms.html", "Page", "legal conditions"],
+    ["Disclaimer", "disclaimer.html", "Page", "legal"],
+]
+search += [[t["name"], f"tools/{t['slug']}.html", "Tool", _plain(t["sub"] + " " + t["desc"])] for t in TOOLS]
+for p in POSTS:
+    search.append([_plain(p["title"]), "blog/" + p["slug"], "Blog", _plain(p["excerpt"])])
+    search += [[_plain(text), f"blog/{p['slug']}#{hid}", "In blog", _plain(p["title"])] for hid, text in p["toc"]
+               if text.lower() not in ("final thoughts", "frequently asked questions")]
+search += [[_plain(q), f"faq.html#q-{n:02d}", "FAQ", _plain(a)]
+           for n, (q, a) in enumerate((qa for g in FAQ_GROUPS for qa in g[2]), 1)]
+(ROOT / "js" / "search-index.js").write_text(
+    "// Generated by scripts/build_pages.py. Do not edit.\nwindow.HF_SEARCH = "
+    + json.dumps(search, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+print(f"wrote js/search-index.js ({len(search)} entries)")
 
 # ---------- Sitemap ----------
 pages = ["", "blog/"] + ["blog/" + p["slug"] for p in POSTS] + ["tools/"] + ["tools/" + t["slug"] + ".html" for t in TOOLS] + ["about.html", "faq.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"]
