@@ -126,6 +126,11 @@
         <div class="deco-row"><span>H e a r t s</span><span>♡ Love ♡</span><span>𝓛𝓸𝓿𝓮</span><span>LOVE</span><span>ʟᴏᴠᴇ</span><span>𝔏𝔬𝔳𝔢</span><span>L♥V♥E</span><span>𝐋𝐨𝐯𝐞</span><span>ⓛⓞⓥⓔ</span><span>𝕃𝕠𝕧𝕖</span><span>❤ Hearts ❤</span><span>𝘭𝘰𝘷𝘦</span><span>H e a r t s</span><span>♡ Love ♡</span><span>𝓛𝓸𝓿𝓮</span><span>LOVE</span><span>ʟᴏᴠᴇ</span><span>𝔏𝔬𝔳𝔢</span><span>L♥V♥E</span><span>𝐋𝐨𝐯𝐞</span><span>ⓛⓞⓥⓔ</span><span>𝕃𝕠𝕧𝕖</span><span>❤ Hearts ❤</span><span>𝘭𝘰𝘷𝘦</span></div>
       </div>
       <div class="wrap">
+        <a class="countdown" id="countdown" href="blog/" hidden>
+          <span class="cd-label"></span>
+          <span class="cd-time" role="timer" aria-live="off"></span>
+          <span class="cd-link"></span>
+        </a>
         <div class="hero-center">
           <h1 class="hero-title">Free Heart Font Generator – Copy and Paste Heart Text</h1>
           <p class="hero-lead">Type your name or any word and instantly turn it into cute, romantic, and aesthetic heart fonts. Choose from 26 heart styles, copy with one click, and paste them into your Instagram bio, TikTok, WhatsApp, and more. No sign-up needed.</p>
@@ -156,6 +161,48 @@
           <button class="chip" data-filter="kawaii" type="button">Kawaii</button>
           <button class="chip" data-filter="fancy" type="button">Fancy</button>
         </div>
+
+        <section class="preview" id="preview" aria-labelledby="preview-title">
+          <div class="pv-head">
+            <div>
+              <h2 id="preview-title">See it on your profile</h2>
+              <p class="pv-style" id="pv-style" aria-live="polite"></p>
+            </div>
+            <div class="pv-actions">
+              <button type="button" class="pv-arrow" id="pv-prev" aria-label="Previous style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="pv-arrow" id="pv-next" aria-label="Next style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              <button type="button" class="pv-copy" id="pv-copy">Copy this style</button>
+            </div>
+          </div>
+          <div class="pv-tabs" role="group" aria-label="Choose a preview">
+            <button type="button" class="pv-tab" data-view="bio" aria-pressed="true">Instagram</button>
+            <button type="button" class="pv-tab" data-view="video" aria-pressed="false">TikTok</button>
+            <button type="button" class="pv-tab" data-view="chat" aria-pressed="false">WhatsApp</button>
+          </div>
+          <div class="pv-grid" data-view="bio">
+            <div class="pv-card" data-card="bio">
+              <p class="pv-app">Instagram profile</p>
+              <div class="pv-row">
+                <span class="pv-avatar" aria-hidden="true">♡</span>
+                <span class="pv-stats" aria-hidden="true"><span><b>24</b>posts</span><span><b>318</b>followers</span><span><b>207</b>following</span></span>
+              </div>
+              <p class="pv-text" data-pv></p>
+              <p class="pv-sub">coffee, books and good days</p>
+            </div>
+            <div class="pv-card pv-center" data-card="video">
+              <p class="pv-app">TikTok profile</p>
+              <span class="pv-avatar" aria-hidden="true">♡</span>
+              <p class="pv-text" data-pv></p>
+              <p class="pv-sub" id="pv-handle"></p>
+              <p class="pv-limit" id="pv-limit" hidden></p>
+            </div>
+            <div class="pv-card pv-chat" data-card="chat">
+              <p class="pv-app">WhatsApp message</p>
+              <p class="pv-bubble">Send me something sweet</p>
+              <p class="pv-bubble pv-mine"><span class="pv-text" data-pv></span><span class="pv-time" aria-hidden="true">12:00</span></p>
+            </div>
+          </div>
+        </section>
 
         <p id="results-count" class="results-count" aria-live="polite"></p>
         <ul id="results" class="results"></ul>
@@ -809,6 +856,7 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/countdown.js" defer></script>
   <script src="js/generator.js"></script>
 </body>
 </html>

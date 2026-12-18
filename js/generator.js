@@ -153,14 +153,54 @@
     return e;
   }
 
+  // ----- Live preview: shows the picked style on example app screens -----
+  var preview = document.getElementById('preview');
+  var picked = 0;   // index into `styles`
+  var visible = []; // indexes that match the current filter
+  var pvTexts = preview.querySelectorAll('[data-pv]');
+  var pvStyle = document.getElementById('pv-style');
+  var pvLimit = document.getElementById('pv-limit');
+  var pvGrid = preview.querySelector('.pv-grid');
+  var TIKTOK_NAME_MAX = 30;
+
+  function currentText() { return input.value.trim() || 'Love you'; }
+
+  function updatePreview() {
+    if (visible.indexOf(picked) === -1) picked = visible[0];
+    var out = styles[picked].fn(currentText());
+    pvTexts.forEach(function (n) { n.textContent = out; });
+    pvStyle.textContent = styles[picked].name + ' · ' + (visible.indexOf(picked) + 1) + ' of ' + visible.length;
+    document.getElementById('pv-handle').textContent =
+      '@' + (input.value.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'yourname');
+    // Styled letters take two units each, and apps differ in how they count them.
+    var chars = Array.from(out).length;
+    pvLimit.hidden = out.length <= TIKTOK_NAME_MAX;
+    pvLimit.textContent = chars > TIKTOK_NAME_MAX
+      ? 'Too long for a TikTok name (' + TIKTOK_NAME_MAX + ' characters). Use it in a caption instead.'
+      : 'May be too long for a TikTok name (' + TIKTOK_NAME_MAX + ' characters).';
+    results.querySelectorAll('.preview-btn').forEach(function (b) {
+      var on = Number(b.getAttribute('data-style')) === picked;
+      b.setAttribute('aria-pressed', String(on));
+      b.closest('.result').classList.toggle('is-previewed', on);
+    });
+  }
+
+  function stepPreview(step) {
+    var at = visible.indexOf(picked);
+    picked = visible[(at + step + visible.length) % visible.length];
+    updatePreview();
+  }
+
   function render() {
-    var text = input.value.trim() || 'Love you';
+    var text = currentText();
+    visible = [];
     results.innerHTML = '';
     var shown = 0;
     styles.forEach(function (st, i) {
       var tags = st.tags.split(' ');
       if (filter !== 'all' && tags.indexOf(filter) === -1) return;
       shown++;
+      visible.push(i);
       var out = st.fn(text);
       var tag = filter !== 'all' ? filter : tags[0];
 
@@ -199,6 +239,17 @@
 
       var bottom = el('div', 'result-bottom');
       bottom.appendChild(el('span', 'result-hint', 'Tap card to copy'));
+      var pvBtn = el('button', 'preview-btn', 'Preview');
+      pvBtn.type = 'button';
+      pvBtn.setAttribute('data-style', i);
+      pvBtn.setAttribute('aria-label', 'Preview ' + st.name);
+      pvBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        picked = i;
+        updatePreview();
+        preview.scrollIntoView({ block: 'start' });
+      });
+      bottom.appendChild(pvBtn);
       bottom.appendChild(btn);
 
       li.appendChild(top);
@@ -206,11 +257,26 @@
       li.appendChild(bottom);
       results.appendChild(li);
     });
+    updatePreview();
     if (countEl) {
       countEl.textContent = 'Showing ' + shown + ' style' + (shown === 1 ? '' : 's') +
         (filter !== 'all' ? ' in ' + filter.charAt(0).toUpperCase() + filter.slice(1) : '');
     }
   }
+
+  document.getElementById('pv-prev').addEventListener('click', function () { stepPreview(-1); });
+  document.getElementById('pv-next').addEventListener('click', function () { stepPreview(1); });
+  document.getElementById('pv-copy').addEventListener('click', function () {
+    copyText(styles[picked].fn(currentText())).then(
+      function () { showToast('Copied! Paste it anywhere ♡'); },
+      function () { showToast('Could not copy. Select the text and copy it instead.'); });
+  });
+  preview.querySelectorAll('.pv-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      pvGrid.setAttribute('data-view', tab.getAttribute('data-view'));
+      preview.querySelectorAll('.pv-tab').forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+    });
+  });
 
   symbols.forEach(function (sym) {
     var b = document.createElement('button');
