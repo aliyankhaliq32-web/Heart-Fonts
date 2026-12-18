@@ -15,7 +15,7 @@ Start with the classics. These work as a status, a story title or the first line
 + ♡ 𝐆𝐨𝐨𝐝𝐛𝐲𝐞 𝟐𝟎𝟐𝟔, 𝐇𝐞𝐥𝐥𝐨 𝟐𝟎𝟐𝟕 ♡
 + ♥ 𝓒𝓱𝓮𝓮𝓻𝓼 𝓽𝓸 𝟐𝟎𝟐𝟕 ♥
 
-![Happy New Year 2027 heart text in three styles](images/blog/new-year-2027-styles.svg "Script, bold and italic: the same wish feels different in each style.")
+![Three greeting cards with Happy New Year 2027 in script, bold and italic styles](images/blog/new-year-2027-styles.jpg "Script, bold and italic: the same wish feels different in each style.")
 
 ## Short New Year Wishes for Everyone
 
@@ -72,7 +72,7 @@ A good caption is quick to read while someone is scrolling. Pair one of these wi
 
 Keep hashtags such as #HappyNewYear2027 in plain letters. Styled letters are different characters, so a hashtag written in a heart font may not work or may not match the normal one.
 
-![Where to use New Year 2027 heart text](images/blog/new-year-2027-where.svg "Match the length to the place: a short bio, a catchy caption or a warm message.")
+![Three phones showing a profile bio, a photo post and a chat with hearts](images/blog/new-year-2027-where.jpg "Match the length to the place: a short bio, a catchy caption or a warm message.")
 
 ## New Year Bios and Status Lines
 

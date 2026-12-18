@@ -587,7 +587,13 @@ def _slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 def _svg_size(src):
+    """Width and height of an SVG or JPEG image, or None."""
     try:
+        if src.endswith(".jpg"):
+            d, i = (ROOT / src).read_bytes(), 2
+            while d[i + 1] not in (0xC0, 0xC1, 0xC2):
+                i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+            return int.from_bytes(d[i + 7:i + 9], "big"), int.from_bytes(d[i + 5:i + 7], "big")
         vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', (ROOT / src).read_text(encoding="utf-8"))
         return int(float(vb.group(1))), int(float(vb.group(2)))
     except Exception:
@@ -713,8 +719,8 @@ POSTS = [
         "date_text": "December 18, 2026",
         "excerpt": "Copy and paste Happy New Year 2027 wishes, captions and bios with hearts for your love, friends, family, Instagram, TikTok and WhatsApp.",
         "category": "Ideas",
-        "cover": "images/blog/new-year-2027-cover.svg",
-        "cover_alt": "Happy New Year 2027 with heart-shaped fireworks",
+        "cover": "images/blog/new-year-2027-cover.jpg",
+        "cover_alt": "Happy New Year 2027 in white script under pink and gold heart-shaped fireworks",
         "summary": [
             "Tap any wish or caption to copy it, then paste it into your app.",
             "There are lines for everyone: partner, friends, family, captions and bios.",
