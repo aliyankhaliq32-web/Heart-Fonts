@@ -720,6 +720,22 @@ def md_to_html(md):
 
 POSTS = [
     {
+        "src": "valentines-day-2027-messages-captions.md",
+        "slug": "valentines-day-2027-messages-captions.html",
+        "date": "2026-12-30",
+        "date_text": "December 30, 2026",
+        "excerpt": "Copy and paste Valentine's Day 2027 messages, captions and bios with hearts for your partner, crush, friends, family, Instagram, TikTok and WhatsApp.",
+        "category": "Ideas",
+        "cover": "images/blog/valentines-2027-cover.jpg",
+        "cover_alt": "Valentine's Day 2027 in white script with floating pink hearts on a deep rose background",
+        "summary": [
+            "Valentine's Day 2027 is on Sunday, February 14.",
+            "Tap any message, caption or bio to copy it, then paste it into your app.",
+            "There are lines for partners, long-distance love, crushes, friends, family and singles.",
+            "Style one line or a name in a heart font and keep hashtags in plain letters.",
+        ],
+    },
+    {
         "src": "happy-new-year-2027-wishes-captions.md",
         "slug": "happy-new-year-2027-wishes-captions.html",
         "date": "2026-12-18",

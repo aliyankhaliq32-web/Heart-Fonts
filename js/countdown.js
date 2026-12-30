@@ -17,7 +17,8 @@
   function valentine(y) {
     return {
       date: new Date(y, 1, 14), soon: 'Valentine\u2019s Day is in', today: 'Happy Valentine\u2019s Day ♡',
-      url: 'tools/love-letter-generator.html', link: 'Write a love letter'
+      url: y === 2027 ? 'blog/valentines-day-2027-messages-captions.html' : 'tools/love-letter-generator.html',
+      link: y === 2027 ? 'Copy Valentine messages' : 'Write a love letter'
     };
   }
 
